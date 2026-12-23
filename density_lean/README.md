@@ -8,12 +8,12 @@ Fix a positive integer $k$, set $N=2^k$, and fix a nonnegative starting point $a
 
 A list passes if, for every prime $p$, the number of distinct residues among its entries modulo $p$ is at least
 
-$$
+```math
 r_p=\begin{cases}
 1 & p=2,\\
 N/\operatorname{ord}_{2N}(p) & p\text{ odd}.
 \end{cases}
-$$
+```
 
 Here the order is multiplicative. This condition is the definition of `Universal (places k)` in the formalization.
 

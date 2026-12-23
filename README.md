@@ -13,32 +13,34 @@ How often does a list of integers occupy enough residue classes modulo every pri
 
 **Exact four-shift count.** Let $F(H)$ count quadruples passing the distinctness test at primes congruent to 1 modulo 8. The full count $U(H)$ is
 
-$$
-U(H)=\sum_{\substack{d\le H\\ d\in D}}\mu(d)
+```math
+U(H)=\sum_{d\in D,\,d\le H}\mu(d)
 \Big[(d-s_d)F(k_d)+s_d F(k_d+1)\Big].
-$$
+```
 
 Here $D$ consists of the positive squarefree integers whose prime factors are all congruent to 3, 5 or 7 modulo 8. It includes 1. The sign $\mu(d)$ is the Möbius function, $k_d=\lfloor H/d\rfloor$, and $s_d=H\bmod d$.
 
 **Universal density threshold.** For fixed $N=2^k\ge2$ and list length $m$, let $P_{N,m}(H)$ be the probability of passing every prime test. Write $b_p(N,m)$ for the fraction of the $p^m$ residue lists that pass at $p$.
 
-$$
-\lim_{H\to\infty}P_{N,m}(H)=
-\begin{cases}
-0 & m\le N,\\[4pt]
-\displaystyle\prod_{p\ \mathrm{prime}} b_p(N,m)>0 & m>N.
-\end{cases}
-$$
+```math
+\lim_{H\to\infty}P_{N,m}(H)=0 \qquad (m\le N).
+```
+
+```math
+\lim_{H\to\infty}P_{N,m}(H)=\prod_p b_p(N,m)>0 \qquad (m>N).
+```
+
+The product runs over all primes $p$.
 
 ## What connects the results?
 
-Fix $N=2^k$ with $k\ge 1$. A list passes the residue test if its entries occupy at least $r_p$ distinct classes modulo each prime $p$, where $r_2=1$ and $r_p=N/\operatorname{ord}_{2N}(p)$ for odd primes. Here $\operatorname{ord}_{2N}(p)$ is the multiplicative order of $p$ modulo $2N$.
+Fix $N=2^k$ with $k\ge 1$. A list passes the residue test if its entries occupy at least $r_p$ distinct classes modulo every prime $p$. For $p=2$, set $r_2=1$. For odd primes, let $d_p$ be the multiplicative order of $p$ modulo $2N$. Then $r_p=N/d_p$.
 
 For $N=4$, the test requires four distinct residues at primes congruent to 1 modulo 8 and at least two at every other odd prime. The **finite identity** uses inclusion–exclusion to express the full count in terms of counts with just the four-distinct-residues condition. At $H=10$, exactly 5,016 of the 10,000 ordered quadruples in $\{1,\ldots,10\}^4$ pass the full test.
 
 The **density theorem** explains what happens to a sample of $m$ independent uniform integers from the same interval, with replacement, as $H$ tends to infinity for fixed $N,m$.
 
-- If $m<N$, no list passes.
+- If $m < N$, no list passes.
 - If $m=N$, consecutive lists pass, but the probability of passing tends to zero.
 - If $m>N$, the probability tends to a strictly positive product of local probabilities.
 

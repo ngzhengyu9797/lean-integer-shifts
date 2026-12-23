@@ -8,11 +8,11 @@ Let $F(H)$ count the ordered quadruples in $\{1,\dots,H\}^4$ whose four entries 
 
 Let $D$ be the positive squarefree integers whose prime factors all lie in the classes 3, 5 and 7 modulo 8. It includes 1. For each $d$, put $k_d=\lfloor H/d\rfloor$ and $s_d=H\bmod d$. Lean checked for every natural $H$, including zero,
 
-$$
-U(H)=\sum_{\substack{1\le d\le H\\ d\in D}}
+```math
+U(H)=\sum_{d\in D,\,d\le H}
 (-1)^{\omega(d)}
 \big[(d-s_d)F(k_d)+s_d F(k_d+1)\big],
-$$
+```
 
 where $\omega(d)$ counts distinct prime factors. The signed weight is the Möbius function on $D$. The formal statement uses integers for the sums, naturals for the entries and moduli, and `Eligible` for membership in $D$.
 
