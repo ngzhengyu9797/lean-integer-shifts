@@ -7,6 +7,29 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Exact count for four shifts](four_shifts/) | [`FourShifts.degree_four`](four_shifts/FourShifts.lean#L743) | Lean 4.19.0, standard library | [Build and examples](four_shifts/verification.txt) |
 | [Universal density threshold](density_lean/) | [`ShiftDensity.universal_density_threshold`](density_lean/Threshold.lean#L42) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](density_lean/verification.log) |
 
+**[Read the complete formula reference](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
+
+## The two formulas
+
+**Exact four-shift count.** Let $F(H)$ count quadruples passing the distinctness test at primes congruent to 1 modulo 8. The full count $U(H)$ is
+
+$$
+U(H)=\sum_{\substack{d\le H\\ d\in D}}\mu(d)
+\Big[(d-s_d)F(k_d)+s_d F(k_d+1)\Big].
+$$
+
+Here $D$ consists of the positive squarefree integers whose prime factors are all congruent to 3, 5 or 7 modulo 8. It includes 1. The sign $\mu(d)$ is the Möbius function, $k_d=\lfloor H/d\rfloor$, and $s_d=H\bmod d$.
+
+**Universal density threshold.** For fixed $N=2^k\ge2$ and list length $m$, let $P_{N,m}(H)$ be the probability of passing every prime test. Write $b_p(N,m)$ for the fraction of the $p^m$ residue lists that pass at $p$.
+
+$$
+\lim_{H\to\infty}P_{N,m}(H)=
+\begin{cases}
+0 & m\le N,\\[4pt]
+\displaystyle\prod_{p\ \mathrm{prime}} b_p(N,m)>0 & m>N.
+\end{cases}
+$$
+
 ## What connects the results?
 
 Fix $N=2^k$ with $k\ge 1$. A list passes the residue test if its entries occupy at least $r_p$ distinct classes modulo each prime $p$, where $r_2=1$ and $r_p=N/\operatorname{ord}_{2N}(p)$ for odd primes. Here $\operatorname{ord}_{2N}(p)$ is the multiplicative order of $p$ modulo $2N$.
