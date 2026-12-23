@@ -1,0 +1,16 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Checking Boxes.lean
+Checking Reciprocal.lean
+Checking Places.lean
+Checking Sparse.lean
+Checking Critical.lean
+Checking Positive.lean
+Checking Tail.lean
+Checking Threshold.lean
+'ShiftDensity.recip_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftDensity.finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftDensity.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftDensity.places_le_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftDensity.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftDensity.universal_density_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed all six axiom checks.

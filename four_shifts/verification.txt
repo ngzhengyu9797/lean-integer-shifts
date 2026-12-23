@@ -1,0 +1,26 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/5] Built FourShifts
+✔ [4/5] Built Finite
+Build completed successfully.
+FourShifts.degree_four (H : Nat) :
+  fullCount H =
+    sumThrough H fun d =>
+      if Eligible d then
+        (-1) ^ (support d).length * (↑(d - H % d) * splitCount (H / d) + ↑(H % d) * splitCount (H / d + 1))
+      else 0
+'FourShifts.prime_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourShifts.support_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourShifts.radical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourShifts.degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourShifts.countB_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourShifts.countB_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(0, 0, 0),
+ (1, 0, 0),
+ (2, 0, 0),
+ (3, 0, 0),
+ (4, 24, 24),
+ (5, 120, 120),
+ (7, 840, 840),
+ (10, 5040, 5016),
+ (13, 17160, 16992),
+ (18, 70560, 69408)]

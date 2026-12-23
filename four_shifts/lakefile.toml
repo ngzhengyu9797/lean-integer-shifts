@@ -1,0 +1,9 @@
+name = "four_shifts"
+version = "1.0.0"
+defaultTargets = ["FourShifts", "Finite"]
+
+[[lean_lib]]
+name = "FourShifts"
+
+[[lean_lib]]
+name = "Finite"
