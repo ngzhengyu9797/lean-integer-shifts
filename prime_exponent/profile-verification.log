@@ -1,0 +1,10 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Checking IntervalCost.lean
+'Delay.Profile.tilt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.tilt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.tilt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.cost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.optimum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.optimum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed all 101 axiom checks.

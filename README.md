@@ -11,6 +11,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Optimal exponent criterion](prime_exponent/) | [`Delay.optimal_exponent_iff`](prime_exponent/Arithmetic.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
 | [Vanishing delay](prime_exponent/THRESHOLD.md) | [`Delay.prime_fast`](prime_exponent/Vanishing.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/threshold-verification.log) |
 | [Exponential decay](prime_exponent/DECAY.md) | [`Delay.log_decay_rate`](prime_exponent/DecayRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/decay-verification.log) |
+| [Interval optimization](prime_exponent/LEADING.md) | [`Delay.Profile.tilt_limit`](prime_exponent/IntervalCost.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/profile-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -84,6 +85,18 @@ For the same $N,q,p$, let $G=N^2\min(p-q,q)^2/q^3$. If $N\ge 10^{25}$, $G\ge 8\c
 ```
 
 The upper bound on the expected delay holds for all interval lengths. The lower bound uses $H=pq$. See the [proof guide](prime_exponent/DECAY.md) and [429 finite checks](prime_exponent/scan/decay.csv).
+
+### When the first two primes are close
+
+A [written proof](prime_exponent/LEADING.md) gives a sharper prediction along sequences with $p/q\to1$ and $\log N=o(G)$. Write $D_N(H)$ for the expected delay at length $H$. The resulting rates are
+
+```math
+\frac{-\log D_N}{G}\to\frac1{16},\qquad
+\frac{-\log D_N(2q)}{G}\to\frac1{16},\qquad
+\frac{-\log D_N(pq)}{G}\to\frac18.
+```
+
+Lean verifies the [interval optimization](prime_exponent/IntervalCost.lean). The probabilistic argument awaits formalization and independent review. Existence of an infinite sequence satisfying both conditions remains open here.
 
 ## Reproduce the checks
 

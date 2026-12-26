@@ -2,7 +2,7 @@
 
 [Main Lean theorem](DecayRate.lean) · [Finite bounds](PrimeDecay.lean) · [Verification log](decay-verification.log) · [429 numerical cases](scan/decay.csv)
 
-**Result.** Under the same first-prime hypothesis that gave $D_N\le 10^{50}/N$, the improved bound is at most $1/N^2$ and often much smaller. A second theorem uses the first two primes to give upper and lower bounds of the same order for $-\log D_N$. The constants differ substantially. The proof leaves the leading constant open.
+**Result.** Under the same first-prime hypothesis that gave $D_N\le 10^{50}/N$, the improved bound is at most $1/N^2$ and often much smaller. A second theorem uses the first two primes to give upper and lower bounds of the same order for $-\log D_N$. The constants differ substantially. The [follow-up note](LEADING.md) gives a written proof of a leading constant under additional hypotheses, with the interval optimization verified in Lean.
 
 ## The model
 
@@ -94,4 +94,4 @@ lake env bash verify.sh
 
 The optional command `python3 -B scan/crosscheck.py` needs SymPy. Keep the long integers in the CSV as text when importing them into spreadsheets.
 
-The 61 modules use Lean 4.27.0 and the pinned Mathlib revision in [lakefile.toml](lakefile.toml). Local compilation ran in three stages with warnings treated as errors. The [first 48 modules](verification.log), [next four](threshold-verification.log) and [nine new modules](decay-verification.log) have separate logs. The extension was rebuilt in a fresh output directory against the previously compiled modules. The combined checks confirm 94 axiom lists containing only `propext`, `Classical.choice` and `Quot.sound`. The local Mathlib installation used MoteMath precompiled modules and locally compiled dependencies. A fresh download and full source rebuild of Mathlib were not run. The numerical checks are separate from Lean. Research priority and independent peer review remain open.
+The 61 modules for this result use Lean 4.27.0 and the pinned Mathlib revision in [lakefile.toml](lakefile.toml). Local compilation ran in three stages with warnings treated as errors. The [first 48 modules](verification.log), [next four](threshold-verification.log) and [nine new modules](decay-verification.log) have separate logs. The extension was rebuilt in a fresh output directory against the previously compiled modules. The checks through this stage confirm 94 axiom lists containing only `propext`, `Classical.choice` and `Quot.sound`. The local Mathlib installation used MoteMath precompiled modules and locally compiled dependencies. A fresh download and full source rebuild of Mathlib were not run. The numerical checks are separate from Lean. Research priority and independent peer review remain open.
