@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -27,4 +27,10 @@ done
 for theorem in gap_tail peak_qualified moderate_excess lower_log band_polynomial trial_log qualified_cost reward_lower reward_split exponent_ceiling exponent_criterion primePenalty_eq optimal_exponent_iff no_power_saving_iff; do
   grep -Fqx "'Delay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/Arithmetic.log"
 done
-echo 'Passed all 60 axiom checks.'
+for theorem in floor_large tiny_deviation tiny_middle fast_lag fast_delay prime_fast first_prime_vanishing step_lower ratio_cube necessary_scale saving_from_scale fiori_barrier fiori_vanishing; do
+  grep -Fqx "'Delay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/PrimeScale.log"
+done
+for theorem in six_hits mix_tail many_tail coarse_exp small_exp full_exp after_bound lag_exp scaled_late decay_upper finish_distinct second_collision birthday_lower decay_lower grid_floor barrier_deep prime_decay sharp_log_decay first_decay log_decay_rate fiori_decay; do
+  grep -Fqx "'Delay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/DecayRate.log"
+done
+echo 'Passed all 94 axiom checks.'

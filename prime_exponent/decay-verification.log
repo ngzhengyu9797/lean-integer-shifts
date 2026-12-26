@@ -1,0 +1,32 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Checking SummableTail.lean
+Checking ExpBlocks.lean
+Checking Separation.lean
+Checking LagExp.lean
+Checking ExpUpper.lean
+Checking Collision.lean
+Checking ExpLower.lean
+Checking PrimeDecay.lean
+Checking DecayRate.lean
+'Delay.six_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.mix_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.many_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.coarse_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.small_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.full_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.after_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.lag_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.scaled_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.decay_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.finish_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.second_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.birthday_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.decay_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.grid_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.barrier_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.sharp_log_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.first_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.log_decay_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fiori_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed all 21 axiom checks.

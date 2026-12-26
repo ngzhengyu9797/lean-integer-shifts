@@ -18,6 +18,22 @@ D_N=\sup_{H\ge N}\mathbb E_H[T-T_q].
 
 The supremum ranges over integer interval lengths. This matters because at $H=N$ the two times agree.
 
+## How fast can the delay vanish?
+
+[The two-sided decay theorem](DECAY.md) uses the first two primes $q<p$. Define
+
+```math
+G=\frac{N^2\min(p-q,q)^2}{q^3}.
+```
+
+For $N\ge10^{25}$ and $G\ge8\cdot10^{10}\log N$, [`prime_decay`](PrimeDecay.lean) proves
+
+```math
+\frac{\exp(-10^9G)}{p}\le D_N\le\exp\!\left(-\frac{G}{4\cdot10^{10}}\right).
+```
+
+If $p\le N^3$ as well, [`log_decay_rate`](DecayRate.lean) bounds $-\log D_N$ above and below by constant multiples of $G$. A [first-prime condition](THRESHOLD.md) alone also suffices for vanishing delay. The [finite checks](scan/decay-results.txt) cover $84\le k\le512$ and are separate from the proofs.
+
 ## When is the exponent optimal?
 
 Write $y$ for the relative size of the first prime and $R$ for the number of progression steps to the second prime. Define
@@ -95,11 +111,12 @@ lake update
 lake exe cache get
 lake build
 lake env bash verify.sh
+python3 -B scan/decay_check.py
 python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in two batches with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 48 project modules were rebuilt in a clean build directory with warnings treated as errors. All 60 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log) and [decay extension](decay-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in three stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 61 project modules were compiled in dependency order with warnings treated as errors. All 94 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 

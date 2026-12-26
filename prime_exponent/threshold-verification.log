@@ -1,0 +1,19 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Checking Barrier.lean
+Checking FastLag.lean
+Checking Vanishing.lean
+Checking PrimeScale.lean
+'Delay.floor_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.tiny_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.tiny_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fast_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fast_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.first_prime_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.step_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ratio_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.necessary_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.saving_from_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fiori_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fiori_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed all 13 axiom checks.

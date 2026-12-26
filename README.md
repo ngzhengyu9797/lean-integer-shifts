@@ -9,6 +9,8 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Cube-root delay](prime_exponent/UPPER.md) | [`Delay.prime_cube_root_theorem`](prime_exponent/CubeRoot.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
 | [Positive normalized limsup](prime_exponent/prime-equivalence.pdf) | [`Delay.prime_delay_iff`](prime_exponent/PrimeCriterion.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
 | [Optimal exponent criterion](prime_exponent/) | [`Delay.optimal_exponent_iff`](prime_exponent/Arithmetic.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
+| [Vanishing delay](prime_exponent/THRESHOLD.md) | [`Delay.prime_fast`](prime_exponent/Vanishing.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/threshold-verification.log) |
+| [Exponential decay](prime_exponent/DECAY.md) | [`Delay.log_decay_rate`](prime_exponent/DecayRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/decay-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -72,6 +74,16 @@ if and only if, for every $\varepsilon>0$, arbitrarily large $k$ satisfy
 ```
 
 Whether the primes meet this condition remains open in this work. See the [proof guide](prime_exponent/EXPONENT.md) and the [separate criterion for positive normalized delay](prime_exponent/PrimeCriterion.lean).
+
+## When does the delay become small?
+
+For the same $N,q,p$, let $G=N^2\min(p-q,q)^2/q^3$. If $N\ge 10^{25}$, $G\ge 8\cdot10^{10}\log N$ and $p\le N^3$, the [Lean proof](prime_exponent/DecayRate.lean) gives
+
+```math
+\frac{G}{4\cdot10^{10}}\le -\log D_N\le 2\cdot10^9 G.
+```
+
+The upper bound on the expected delay holds for all interval lengths. The lower bound uses $H=pq$. See the [proof guide](prime_exponent/DECAY.md) and [429 finite checks](prime_exponent/scan/decay.csv).
 
 ## Reproduce the checks
 
