@@ -4,7 +4,7 @@
 
 Suppose two residue tests see the same independent uniform draws from an interval. Both tests need $N$ distinct classes. How likely is it that the first test has passed by time $t$ while the other still needs more classes?
 
-[`eventual_single`](SingleCompetitor.lean) verifies the upper bound for one competitor in Section 5 of the waiting-time argument. The result is uniform over the competitor, interval and observation time. Passing from this bound to the expected delay requires further estimates for the union of failures, the sum over times and the matching lower bound.
+[`eventual_single`](SingleCompetitor.lean) verifies the upper bound for one competitor in Section 5 of the waiting-time argument. The result is uniform over the competitor, interval and observation time. The [full upper-bound proof](SUM.md) controls the union of failures and sums over all times. The matching lower bound remains to be formalized.
 
 ## Finite bound
 

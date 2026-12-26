@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor CompetitorSum DelayEnvelope CloseUpper CloseLog; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -49,4 +49,7 @@ done
 for theorem in collision_anti diagonal collision_profile interval_gain multiple_gain markov_step pair_log_bound moment_step gap_error logZ_bound rate_limit exponent_bound rate_arithmetic uniform_bound single_competitor single_multiple eventual_single; do
   grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/SingleCompetitor.log"
 done
-echo 'Passed all 142 axiom checks.'
+for theorem in speed_eq count_bound near_sum lag_cover lag_bound time_sum all_times coprime_near local_of_single scale_eq local_rate delay_envelope separated_far prime_envelope distant_dominates absorb_cube quota_ratio close_scale eventually_deep eventually_absorb coefficient_limit eventually_rate eventual_envelope close_upper product_lower log_control liminf_from_upper close_liminf; do
+  grep -Fqx "'Delay.SharpSum.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/CloseLog.log"
+done
+echo 'Passed all 170 axiom checks.'

@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2, the relative mean gap (2) in Section 3, the joint moment estimate (3) in Section 4 and the single-competitor bound in Section 5. The sums over competitors and times at the claimed rates and the matching lower bounds remain to be formalized. The argument has not had independent review. No claim of priority is made.
+**Status.** Lean verifies the [full expected-delay upper bounds](SUM.md) through Section 5, including the [one-sided normalized log bounds](CloseLog.lean). Section 6 gives a written proof of the matching lower bounds, which remain to be formalized. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -153,22 +153,25 @@ R_\beta=\beta-\frac\delta2-\frac{\beta}{N}-(2+256e^{3\delta})\frac Nq.
 
 Take $\beta=1/16$ for any $H\ge d$. If both $q$ and $p$ divide $H$, in particular at $H=pq$, [`single_multiple`](SingleCompetitor.lean) gives $\beta=1/8$. Since $N/q\le\delta/2\to0$, we have $R_\beta=\beta-o(1)$ uniformly. [`eventual_single`](SingleCompetitor.lean) proves the resulting bound for every fixed positive error and all sufficiently large indices.
 
-**Summing competitors.** The identity
+**Summing competitors and times.** The identity
 
 ```math
 D_N(H)=\sum_{t\ge N}\Pr(T_q\le t<T)
 ```
 
-follows by counting integer times and taking expectations. There are at most $N^4$ primes $d\le N^4$ and $N+1$ times in the current range. Their polynomial factor costs $o(G)$ in the logarithm. There is no dependence on the number of primes up to $H$ in the remaining bounds.
+follows by counting integer times and taking expectations. The [Lean proof](SUM.md) splits the full-quota competitors at $2q$. Set $F=2N^2/(3\cdot10^{10}q)$ and $r_{\ast}=\min\{R_\beta G,F\}$. The hypotheses of [`prime_envelope`](DelayEnvelope.lean) hold eventually since $\log N=o(G)$ and $\delta\to0$.
 
-* For $d>N^4$ and $t\le N+S/10$, use the single event that $q$ passes. We may assume $H\ge d$. A pass requires $R_q(t)\le S/10$. From the one-variable recursion above, $\mathbb E R_q(t)=\binom t2 c_q+O(t^3/q^2)$. Taking $\lambda=-1,\nu=0$ in (3) and restoring the mean gives $\log\mathbb E e^{-R_q(t)}=\binom t2 c_q(e^{-1}-1)+O(t^3/q^2)$. Since $c_q\ge1/q$ by Cauchy-Schwarz, the pass probability is at most $e^{-cS}$ for some absolute $c>0$.
-* For $t>N+S/10$, failure requires at least $\ell=\lfloor S/10\rfloor$ repeats. Each chosen repeat position has conditional probability at most $4N/d$, even after conditioning on the past. A union bound over positions gives $(8N^2/d)^\ell$. For $\ell\ge2$ the sum over integers $d>N^4$ is at most $N^4(8/N^2)^\ell$ by integration. Both large-modulus contributions are negligible as $G=o(S)$.
+* For $p\le d<2q$, apply the single-competitor estimate. There are at most $2q\le2N^2$ candidates under the finite hypotheses. Thus the total at a fixed time is at most $2N^2e^{-r_{\ast}}$.
+* For all $d\ge2q$ together, [`after_bound`](LagExp.lean) with cutoff $2q$ gives $258N^2e^{-F}$. This avoids any factor depending on the length $H$.
+* Smaller-quota failures at time $N$ contribute at most $259N^2e^{-F}$ by [`small_exp`](ExpBlocks.lean), and their probability decreases with time.
 
-**Smaller quotas and late times.** The [prime quota bounds](PrimeDelay.lean#L110) put a non-full quota $R_d$ below or equal to both $N/2$ and $(d+1)/2$. Failure for $d\le H$ then implies $2K_d<N$ and $2K_d\le d$. Every full prime is at least $2N$. Taking $g=N/10^{10}$ in [`small_exp` and `full_exp`](ExpBlocks.lean) bounds the probability of any such smaller-quota failure at time $N$, and of any full-quota failure with $d\le H$ at $2N$, by $O(N^2 e^{-cN})$ for some $c>0$. Smaller-quota failures only decrease with time.
+Sum these bounds from $N$ through $2N-1$. The contribution is at most $519N^3e^{-r_{\ast}}$. The independent-block estimate [`scaled_late`](ExpUpper.lean) bounds the remaining sum from time $2N$ onward by $2068N^3e^{-F}$. Therefore
 
-In each independent block of $2N$ draws the probability of some failure among tests with $d\le H$ is therefore at most $\rho=O(N^2 e^{-cN})$. At time $t\ge2N$ a lag implies every completed block had some failure, since any one successful block suffices for those tests and $q$ passing handles $d>H$. Summing $\rho^{\lfloor t/(2N)\rfloor}$ costs $O(N^3 e^{-cN})$. This and the earlier smaller-quota contribution are negligible since $G=o(N)$.
+```math
+D_N(H)\le 2587N^3e^{-r_{\ast}}.
+```
 
-Consequently $D_N\le\exp(-(1/16-o(1))G)$ and $D_N(pq)\le\exp(-(1/8-o(1))G)$.
+Since $F/G\to\infty$, $R_\beta\to\beta$ and $\log(2587N^3)=o(G)$, [`close_upper`](CloseUpper.lean) gives $D_N\le\exp(-(1/16-o(1))G)$ and $D_N(pq)\le\exp(-(1/8-o(1))G)$.
 
 ## 6. Matching lower bounds at two lengths
 
@@ -217,8 +220,8 @@ since one lag event contributes at least its probability to the expectation. Fir
 
 ## Verification and next step
 
-Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The 17 [single-competitor checks](single-verification.log) include `eventual_single`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
+Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The 17 [single-competitor checks](single-verification.log) include `eventual_single`. The 28 [summation checks](sum-verification.log) include `close_upper` and `close_liminf`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is to sum the single-competitor estimate over $d\le N^4$ and times $N\le t\le2N$, and prove that the polynomial factor costs $o(G)$ in the exponent when $\log N=o(G)$. The larger moduli and the matching lower bounds require separate arguments.
+The next formalization target is the lower-bound argument in Section 6. First construct the integer observation time and prove the limits for the two centered thresholds. Then establish the joint log-moment limits and the lower probability bound by changing measure.

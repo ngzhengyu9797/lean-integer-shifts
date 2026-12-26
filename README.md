@@ -15,6 +15,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Joint exponential moments](prime_exponent/JOINT.md) | [`Delay.Joint.Model.joint_mgf`](prime_exponent/JointMoment.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/joint-verification.log) |
 | [Relative mean gap](prime_exponent/RELATIVE.md) | [`Delay.Joint.Model.relative_mean_gap`](prime_exponent/RelativeGap.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/relative-verification.log) |
 | [Single-competitor probability](prime_exponent/SINGLE.md) | [`Delay.Joint.Model.eventual_single`](prime_exponent/SingleCompetitor.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/single-verification.log) |
+| [Full expected-delay upper bounds](prime_exponent/SUM.md) | [`Delay.SharpSum.close_upper`](prime_exponent/CloseUpper.lean) · [`close_liminf`](prime_exponent/CloseLog.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/sum-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -91,15 +92,14 @@ The upper bound on the expected delay holds for all interval lengths. The lower 
 
 ### When the first two primes are close
 
-A [written proof](prime_exponent/LEADING.md) gives a sharper prediction along sequences with $p/q\to1$ and $\log N=o(G)$. Write $D_N(H)$ for the expected delay at length $H$. The resulting rates are
+Take any sequence of exponents $k\to\infty$ with $p/q\to1$ and $\log N=o(G)$. Write $D_N(H)$ for the expected delay at length $H$. The [full upper bounds](prime_exponent/SUM.md) sum over all primes and times. Lean proves
 
 ```math
-\frac{-\log D_N}{G}\to\frac1{16},\qquad
-\frac{-\log D_N(2q)}{G}\to\frac1{16},\qquad
-\frac{-\log D_N(pq)}{G}\to\frac18.
+\liminf\frac{-\log D_N}{G}\ge\frac1{16},\qquad
+\liminf\frac{-\log D_N(pq)}{G}\ge\frac18.
 ```
 
-Lean verifies the [interval optimization](prime_exponent/IntervalCost.lean), the [joint exponential-moment estimate](prime_exponent/JOINT.md) and the [relative mean gap](prime_exponent/RELATIVE.md). The mean gap also admits [alternating bounds at every order](prime_exponent/AlternatingGap.lean). The [single-competitor theorem](prime_exponent/SINGLE.md) now gives uniform probability upper bounds with coefficients approaching $1/16$ and $1/8$. The full waiting-time limits still await formalization and independent review. Existence of an infinite sequence satisfying both conditions remains open here.
+The stronger [expected-delay upper bound](prime_exponent/CloseUpper.lean) applies to all common multiples of $p$ and $q$. The [written argument](prime_exponent/LEADING.md) gives matching lower bounds on the expected delays using $H=2q$ and $H=pq$. Those lower bounds still await formalization and independent review. The existence of an infinite sequence satisfying both hypotheses remains open here.
 
 ## Reproduce the checks
 
