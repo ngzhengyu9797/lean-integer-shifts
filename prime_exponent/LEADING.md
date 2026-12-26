@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** Lean verifies the [full expected-delay upper bounds](SUM.md) through Section 5, including the [one-sided normalized log bounds](CloseLog.lean). Section 6 gives a written proof of the matching lower bounds, which remain to be formalized. The argument has not had independent review. No claim of priority is made.
+**Status.** Lean verifies the [full expected-delay upper bounds](SUM.md) through Section 5, including the [one-sided normalized log bounds](CloseLog.lean). In Section 6, Lean verifies the [observation time, centered thresholds and implication from a box to a delay](OBSERVATION.md). The limiting joint log moments and the change of measure still require formalization. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -175,7 +175,7 @@ Since $F/G\to\infty$, $R_\beta\to\beta$ and $\log(2587N^3)=o(G)$, [`close_upper`
 
 ## 6. Matching lower bounds at two lengths
 
-Use $H=2q$ or $H=pq$. Both contain at least $p$ integers eventually. Choose the least integer $t$ at which $(\mu_q(t)+\mu_p(t))/2\ge N$. This average increases by at most one at each step. For $t\le2N$ the expected loss $t-\mu_m(t)$ is at most $\binom t2 c_m=O(S)$ for $m=q,p$, by counting equal pairs. Thus $t=N+O(S)$, the average is in $[N,N+1]$ and $t/N\to1$.
+Use $H=2q$ or $H=pq$. The following time and threshold estimates are proved in [`crossing_spec`](Observation.lean) and [`two_lengths`](CenteredThresholds.lean). Both intervals contain at least $p$ integers eventually. Choose the least integer $t$ at which $(\mu_q(t)+\mu_p(t))/2\ge N$. This average increases by at most one at each step. For $t\le2N$ the expected loss $t-\mu_m(t)$ is at most $\binom t2 c_m=O(S)$ for $m=q,p$, by counting equal pairs. Thus $t=N+O(S)$, the average is in $[N,N+1]$ and $t/N\to1$.
 
 Write $h=1/8$ at $H=2q$ and $h=1/4$ at $H=pq$. From (2) and the values of $A-B$ above,
 
@@ -200,7 +200,7 @@ For any fixed $z=(a,b)$, insert $(\lambda,\nu)=(-\delta a,-\delta b)$ into (3). 
 
 Fix $a>1/2$, take $z=(a,-a)$ and $y=\nabla\Lambda(z)$. Then $y_1>h$ and $y_2<-h$. A sufficiently small fixed box $E_\epsilon$ given by $\|Y-y\|_\infty<\epsilon$ therefore implies $K_q(t)\ge N>K_p(t)$ for all sufficiently large $N$.
 
-Change probability by the density $\exp(G(z\cdot Y-L_N(z)))$. Under this new law $E_\epsilon$ has probability tending to one. Indeed for each signed coordinate vector $e$, the upper limit of $G^{-1}$ times the log probability of $e\cdot(Y-y)\ge\epsilon$ is bounded for any fixed $s>0$ by
+The [Lean box estimate](CenteredThresholds.lean) gives $D_N(H)\ge\Pr(E_\epsilon)$ under this strict margin. To estimate that probability, change the law by the density $\exp(G(z\cdot Y-L_N(z)))$. Under this new law $E_\epsilon$ has probability tending to one. Indeed for each signed coordinate vector $e$, the upper limit of $G^{-1}$ times the log probability of $e\cdot(Y-y)\ge\epsilon$ is bounded for any fixed $s>0$ by
 
 ```math
 \Lambda(z+se)-\Lambda(z)-s(e\cdot y+\epsilon).
@@ -220,8 +220,8 @@ since one lag event contributes at least its probability to the expectation. Fir
 
 ## Verification and next step
 
-Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The 17 [single-competitor checks](single-verification.log) include `eventual_single`. The 28 [summation checks](sum-verification.log) include `close_upper` and `close_liminf`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
+Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The 17 [single-competitor checks](single-verification.log) include `eventual_single`. The 28 [summation checks](sum-verification.log) include `close_upper` and `close_liminf`. The 27 [observation-time checks](observation-verification.log) include `two_lengths` and `box_delay`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is the lower-bound argument in Section 6. First construct the integer observation time and prove the limits for the two centered thresholds. Then establish the joint log-moment limits and the lower probability bound by changing measure.
+The next formalization target is the convergence of $L_N(a,b)$ in Section 6 for both lengths. Then use the change of measure to lower-bound the box probability. See the [442 finite crossing calculations](scan/observation.csv) for examples of the centered thresholds.

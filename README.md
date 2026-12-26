@@ -16,6 +16,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Relative mean gap](prime_exponent/RELATIVE.md) | [`Delay.Joint.Model.relative_mean_gap`](prime_exponent/RelativeGap.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/relative-verification.log) |
 | [Single-competitor probability](prime_exponent/SINGLE.md) | [`Delay.Joint.Model.eventual_single`](prime_exponent/SingleCompetitor.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/single-verification.log) |
 | [Full expected-delay upper bounds](prime_exponent/SUM.md) | [`Delay.SharpSum.close_upper`](prime_exponent/CloseUpper.lean) · [`close_liminf`](prime_exponent/CloseLog.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/sum-verification.log) |
+| [Observation time and centered thresholds](prime_exponent/OBSERVATION.md) | [`Delay.Observation.two_lengths`](prime_exponent/CenteredThresholds.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/observation-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -99,7 +100,7 @@ Take any sequence of exponents $k\to\infty$ with $p/q\to1$ and $\log N=o(G)$. Wr
 \liminf\frac{-\log D_N(pq)}{G}\ge\frac18.
 ```
 
-The stronger [expected-delay upper bound](prime_exponent/CloseUpper.lean) applies to all common multiples of $p$ and $q$. The [written argument](prime_exponent/LEADING.md) gives matching lower bounds on the expected delays using $H=2q$ and $H=pq$. Those lower bounds still await formalization and independent review. The existence of an infinite sequence satisfying both hypotheses remains open here.
+The stronger [expected-delay upper bound](prime_exponent/CloseUpper.lean) applies to all common multiples of $p$ and $q$. For the matching lower bounds, Lean verifies the [observation time and centered thresholds](prime_exponent/OBSERVATION.md) at $H=2q$ and $H=pq$. The [remaining probability argument](prime_exponent/LEADING.md#6-matching-lower-bounds-at-two-lengths) still awaits formalization and independent review. The existence of an infinite sequence satisfying both hypotheses remains open here.
 
 ## Reproduce the checks
 

@@ -1,0 +1,35 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+New modules rebuilt against the compiled upper-bound project
+Checking Observation.lean
+Checking CrossingLimit.lean
+Checking ThresholdGap.lean
+Checking CenteredThresholds.lean
+'Delay.Observation.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.exists_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.crossing_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.tick_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.fits_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.scale_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.width_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.tick_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.overshoot_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.short_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.product_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.squeeze_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Regime.gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.centered_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.short_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.product_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.box_waiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.box_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.two_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with the 170 reports from the upper-bound build
+Passed all 197 axiom checks.
