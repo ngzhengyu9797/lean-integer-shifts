@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -36,4 +36,8 @@ done
 for theorem in tilt_floor tilt_two tilt_limit cost_lower cost_two optimum_bounds optimum_limit; do
   grep -Fqx "'Delay.Profile.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/IntervalCost.log"
 done
-echo 'Passed all 101 axiom checks.'
+grep -Fqx "'Delay.Joint.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/JointMoment.log"
+for theorem in D_lip R_error tilted_error log_error pair_formula centered_step centered_error logMGF_eq joint_mgf; do
+  grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/JointMoment.log"
+done
+echo 'Passed all 111 axiom checks.'

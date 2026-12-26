@@ -1,0 +1,22 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Fresh build of the joint moment theorem and its project dependencies
+Checking Sampling.lean
+Checking Mass.lean
+Checking Concentration.lean
+Checking Events.lean
+Checking JointCov.lean
+Checking JointHit.lean
+Checking JointTilt.lean
+Checking JointMoment.lean
+'Delay.Joint.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.D_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.R_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.tilted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.centered_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.logMGF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.joint_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit including the previous 101 reports
+Passed all 111 axiom checks.

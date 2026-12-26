@@ -12,6 +12,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Vanishing delay](prime_exponent/THRESHOLD.md) | [`Delay.prime_fast`](prime_exponent/Vanishing.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/threshold-verification.log) |
 | [Exponential decay](prime_exponent/DECAY.md) | [`Delay.log_decay_rate`](prime_exponent/DecayRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/decay-verification.log) |
 | [Interval optimization](prime_exponent/LEADING.md) | [`Delay.Profile.tilt_limit`](prime_exponent/IntervalCost.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/profile-verification.log) |
+| [Joint exponential moments](prime_exponent/JOINT.md) | [`Delay.Joint.Model.joint_mgf`](prime_exponent/JointMoment.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/joint-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -96,7 +97,7 @@ A [written proof](prime_exponent/LEADING.md) gives a sharper prediction along se
 \frac{-\log D_N(pq)}{G}\to\frac18.
 ```
 
-Lean verifies the [interval optimization](prime_exponent/IntervalCost.lean). The probabilistic argument awaits formalization and independent review. Existence of an infinite sequence satisfying both conditions remains open here.
+Lean verifies the [interval optimization](prime_exponent/IntervalCost.lean) and the [joint exponential-moment estimate](prime_exponent/JOINT.md) for shared draws. The full waiting-time limits still await formalization and independent review. Existence of an infinite sequence satisfying both conditions remains open here.
 
 ## Reproduce the checks
 

@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** This is a written proof with a partial Lean formalization. Lean verifies the deterministic optimization in Section 2. The probabilistic estimates and their use in the asymptotic result below remain to be formalized. The argument has not had independent review. No claim of priority is made.
+**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2 and the joint moment estimate (3) in Section 4. The relative mean estimate and the derivation of the waiting-time limits remain to be formalized. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -111,7 +111,7 @@ Write $R_m(t)=t-K_m(t)$ for the number of repeats, and $\bar R_m=R_m(t)-\mathbb 
 \end{aligned}
 ```
 
-The factor $w^2$ in the error is important as the parameters tend to zero.
+The factor $w^2$ in the error is important as the parameters tend to zero. [`joint_mgf`](JointMoment.lean) bounds the absolute error by $128 e^{3w}w^2t^3/q^2$ for every nonnegative integer $t$ and all real parameters. The [Lean proof guide](JOINT.md) uses a covariance bound obtained by averaging one draw at a time. The argument below gives a second derivation via coupling.
 
 **Proof.** Put $Z_j=\mathbb E\exp(\lambda R_q(j)+\nu R_d(j))$. Give each word of $j$ draws probability proportional to its original probability times this exponential. Denote the resulting expectation by $\mathbb E_*$, with the length understood. For a fixed word, $F_m$ is the probability that a fresh uniform draw hits an occupied class modulo $m$. Let $F_b$ denote the probability of hitting both sets of occupied classes, possibly via different earlier draws. With $a=e^\lambda-1$ and $b=e^\nu-1$, the exact recursion is
 
@@ -219,8 +219,8 @@ since one lag event contributes at least its probability to the expectation. Fir
 
 ## Verification and next step
 
-Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
+Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is (3). In particular, an explicit uniform bound on the change of the three hit probabilities under the tilted law would preserve the quadratic error required for the two limits. The formal result proved here does not by itself imply either waiting-time limit.
+The next formalization target is the relative mean gap (2). Its error must scale with the difference of the collision probabilities, since the two primes approach each other in relative terms. The formal results proved here do not by themselves imply either waiting-time limit.
