@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -40,4 +40,10 @@ grep -Fqx "'Delay.Joint.covariance' depends on axioms: [propext, Classical.choic
 for theorem in D_lip R_error tilted_error log_error pair_formula centered_step centered_error logMGF_eq joint_mgf; do
   grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/JointMoment.log"
 done
-echo 'Passed all 111 axiom checks.'
+for theorem in law_order mean_eq err_order tail_start tail_step alternating_gap alternating_series moment_bound first_bound relative_gap corrected_gap; do
+  grep -Fqx "'Delay.Relative.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/RelativeGap.log"
+done
+for theorem in pair_diff meanScore_eq relative_mean_gap; do
+  grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/RelativeGap.log"
+done
+echo 'Passed all 125 axiom checks.'

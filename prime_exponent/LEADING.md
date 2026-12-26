@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2 and the joint moment estimate (3) in Section 4. The relative mean estimate and the derivation of the waiting-time limits remain to be formalized. The argument has not had independent review. No claim of priority is made.
+**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2, the relative mean gap (2) in Section 3 and the joint moment estimate (3) in Section 4. The derivation of the waiting-time limits remains to be formalized. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -82,6 +82,8 @@ For $q\le d\le H$ and $N\le t\le2N$, write $\mu_d=\mathbb E K_d(t)$. Then
 ```math
 \mu_d-\mu_q=\binom t2(c_q-c_d)(1+O(t/q)). \tag{2}
 ```
+
+For $P=\binom t2(c_q-c_d)$, [`relative_mean_gap`](RelativeGap.lean) proves $0\le P-(\mu_d-\mu_q)\le 4(t-2)_+P/(3q)$ for all $t$. The [discrete Lean proof](RELATIVE.md) compares the mass of the class containing a random draw at the two moduli. It also proves alternating bounds involving collisions of three or more draws. The following argument gives a separate derivation of (2) by interpolation.
 
 A separate additive error on each mean could obscure the small difference. Instead, interpolate the modulus by a real $x\in[q,d]$. For $n=\lfloor H/x\rfloor$ put
 
@@ -219,8 +221,8 @@ since one lag event contributes at least its probability to the expectation. Fir
 
 ## Verification and next step
 
-Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
+Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is the relative mean gap (2). Its error must scale with the difference of the collision probabilities, since the two primes approach each other in relative terms. The formal results proved here do not by themselves imply either waiting-time limit.
+The next formalization target is the estimate for a single competing prime in Section 5. Combine the verified mean and exponential-moment bounds with the exponential Markov inequality for $K_q-K_d$. The formal results proved here do not by themselves imply either waiting-time limit.
