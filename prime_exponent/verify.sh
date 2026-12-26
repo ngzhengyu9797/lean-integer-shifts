@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor CompetitorSum DelayEnvelope CloseUpper CloseLog Observation CrossingLimit ThresholdGap CenteredThresholds; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor CompetitorSum DelayEnvelope CloseUpper CloseLog Observation CrossingLimit ThresholdGap CenteredThresholds MomentInputs ScaledMoment MomentLimits TiltBox BoxLower ExactRates; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -55,4 +55,7 @@ done
 for theorem in increment loss_bound exists_crossing crossing_spec delta_pos width_pos tick_spec Regime.delta_zero Regime.fits_short Regime.sparse Regime.scale_grows Regime.width_grows Regime.tick_limit Regime.overshoot_limit short_factor product_factor pair_identity squeeze_gap Regime.pair_limit Regime.gap_limit threshold_eq centered_limits short_thresholds product_thresholds box_waiting box_delay two_lengths; do
   grep -Fqx "'Delay.Observation.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/CenteredThresholds.log"
 done
-echo 'Passed all 197 axiom checks.'
+for theorem in quad_err Regime.quad_limit Regime.lin_limit short_collisions product_collisions logRate_exact scaled_error error_zero moment_limit short_limit product_limit joint_limits pointwise_box tilted_box side_small box_lower choose_box delay_lower sandwiches rate_squeeze exact_rates; do
+  grep -Fqx "'Delay.Observation.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/ExactRates.log"
+done
+echo 'Passed all 218 axiom checks.'

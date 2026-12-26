@@ -32,7 +32,7 @@ The first inequality includes $H=2q$. The second holds simultaneously for every 
 \liminf \frac{-\log D_N(pq)}{G}\ge\frac18.
 ```
 
-The earlier [finite lower bound](ExpLower.lean) ensures positivity at $pq$ and hence for the supremum. It also bounds the normalized logarithms from above, as needed for the real-valued liminf. Lean verifies the [observation time and centered thresholds](OBSERVATION.md) for [Section 6](LEADING.md#6-matching-lower-bounds-at-two-lengths). The matching exponential lower bounds on the expected delays remain to be formalized. Whether infinitely many exponents meet the sequence hypotheses is open here.
+The earlier [finite lower bound](ExpLower.lean) ensures positivity at $pq$ and hence for the supremum. It also bounds the normalized logarithms from above, as needed for the real-valued liminf. Lean verifies the [observation time and centered thresholds](OBSERVATION.md) for [Section 6](LEADING.md#6-matching-lower-bounds-at-two-lengths). The [matching lower bounds](LIMITS.md) turn these liminf inequalities into equalities for the limits. Whether infinitely many exponents meet the sequence hypotheses is open here.
 
 ## The finite inequality
 

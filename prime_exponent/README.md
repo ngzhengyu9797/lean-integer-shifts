@@ -34,7 +34,14 @@ For $N\ge10^{25}$ and $G\ge8\cdot10^{10}\log N$, [`prime_decay`](PrimeDecay.lean
 
 If $p\le N^3$ as well, [`log_decay_rate`](DecayRate.lean) bounds $-\log D_N$ above and below by constant multiples of $G$. A [first-prime condition](THRESHOLD.md) alone also suffices for vanishing delay. The [finite checks](scan/decay-results.txt) cover $84\le k\le512$ and are separate from the proofs.
 
-[The leading constant for close primes](LEADING.md) examines $p/q\to1$ with $\log N=o(G)$. Lean proves [upper bounds on the full expected delay](SUM.md) with exponential coefficients approaching $1/16$ for the supremum and $1/8$ at common multiples of $q$ and $p$. The proof uses the [interval estimates](IntervalCost.lean), [joint exponential moments](JOINT.md), [relative mean gap](RELATIVE.md) and [single-competitor bound](SINGLE.md). For the lower bounds, [the observation-time proof](OBSERVATION.md) verifies the centered thresholds and reduces the problem to estimating a joint probability. That probability estimate remains to be formalized. The existence of an infinite sequence under these assumptions is open here.
+For $p/q\to1$ and $\log N=o(G)$, [`exact_rates`](ExactRates.lean) determines the leading constants. With $D_N(H)=\mathbb E_H[T-T_q]$,
+
+```math
+\lim\frac{-\log D_N}{G}=\lim\frac{-\log D_N(2q)}{G}=\frac{1}{16},\qquad
+\lim\frac{-\log D_N(pq)}{G}=\frac{1}{8}.
+```
+
+The [full upper bounds](SUM.md) control all competitors and times. The [matching lower bounds](LIMITS.md) use one [observation time](OBSERVATION.md) and the joint occupancy distribution. See [the full argument](LEADING.md) for the interval estimates, relative mean gap and summation. Existence of an infinite sequence satisfying these hypotheses is open here.
 
 ## When is the exponent optimal?
 
@@ -122,7 +129,7 @@ python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log) and [observation time](observation-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in nine stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 81 project modules were compiled in dependency order with warnings treated as errors. All 197 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log) and [exact rates](limits-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in ten stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 87 project modules were compiled in dependency order with warnings treated as errors. All 218 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 

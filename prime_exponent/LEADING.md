@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** Lean verifies the [full expected-delay upper bounds](SUM.md) through Section 5, including the [one-sided normalized log bounds](CloseLog.lean). In Section 6, Lean verifies the [observation time, centered thresholds and implication from a box to a delay](OBSERVATION.md). The limiting joint log moments and the change of measure still require formalization. The argument has not had independent review. No claim of priority is made.
+**Status.** [`Delay.Observation.exact_rates`](ExactRates.lean) proves all three conditional limits in Section 1. The [upper bounds](SUM.md) apply to all times and primes. The [lower bounds](LIMITS.md) use the centered thresholds, limiting joint log moments and exponential weights at one observation time. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -206,7 +206,7 @@ The [Lean box estimate](CenteredThresholds.lean) gives $D_N(H)\ge\Pr(E_\epsilon)
 \Lambda(z+se)-\Lambda(z)-s(e\cdot y+\epsilon).
 ```
 
-This follows from exponential Markov under the new law. Differentiability makes the expression negative for sufficiently small $s$. Apply this to all four sides.
+This follows from exponential Markov under the new law. Taking $s=\epsilon$ gives $-3\epsilon^2/4$ for each of the four sides. The [Lean proof](TiltBox.lean) works directly with unnormalized weights. It shows that eventually each side contributes at most one sixth of the total weight, leaving at least one third inside the box. This fixed fraction suffices since $G\to\infty$.
 
 Changing back on the box gives
 
@@ -224,4 +224,4 @@ Run `lake env bash verify.sh` from this directory after the [project setup](READ
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is the convergence of $L_N(a,b)$ in Section 6 for both lengths. Then use the change of measure to lower-bound the box probability. See the [442 finite crossing calculations](scan/observation.csv) for examples of the centered thresholds.
+The [21 additional checks](limits-verification.log) include [`joint_limits`](MomentLimits.lean), [`box_lower` and `delay_lower`](BoxLower.lean) and [`exact_rates`](ExactRates.lean). See the [442 finite crossing calculations](scan/observation.csv) for examples of the centered thresholds. One remaining question is whether the two prime conditions in Section 1 hold along an infinite sequence.

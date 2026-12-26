@@ -94,4 +94,4 @@ python3 -B scan/relative_check.py
 
 The [recorded run](relative-verification.log) rebuilt the 12 modules in this dependency chain with warnings treated as errors. The combined audit uses 101 earlier reports, ten rebuilt joint-moment reports and 14 new reports. The separate Python check uses integer arithmetic on 54,560 cases with $1\le q\le d\le H\le30$ and $0\le t\le10$. For the 175 cases with $H\le5$ and $t\le4$ it also enumerates all words.
 
-This establishes a finite ingredient of the [waiting-time argument](LEADING.md). The limiting constants for the waiting time still require a proof connecting these estimates to lag probabilities and their sum over times and primes. Research priority has not been established.
+This establishes a finite ingredient of the [waiting-time argument](LEADING.md). The [upper bounds](SUM.md) sum over times and primes, and the [matching lower bounds](LIMITS.md) give the conditional limits. Research priority has not been established.

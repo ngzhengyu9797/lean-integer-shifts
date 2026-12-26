@@ -2,7 +2,7 @@
 
 [Lean theorem](JointMoment.lean) · [Verification log](joint-verification.log) · [Application to the leading constant](LEADING.md)
 
-Theorem [`Delay.Joint.Model.joint_mgf`](JointMoment.lean) proves a finite bound for equation (3) of the leading-constant argument. It accounts for the same draw causing repeats in both residue tests. The waiting-time limits remain separate claims in the [written proof](LEADING.md).
+Theorem [`Delay.Joint.Model.joint_mgf`](JointMoment.lean) proves a finite bound for equation (3) of the leading-constant argument. It accounts for the same draw causing repeats in both residue tests. The [waiting-time limits](LIMITS.md) use this bound at a specific observation time.
 
 ## Statement
 

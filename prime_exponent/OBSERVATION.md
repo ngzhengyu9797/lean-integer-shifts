@@ -4,7 +4,7 @@
 
 The lower-bound argument needs a time when the first prime can pass while the second still fails. Choose the first integer draw count at which their **average expected occupancy** reaches the quota. This time is determined by the interval and the two moduli before any samples are drawn.
 
-[`Delay.Observation.two_lengths`](CenteredThresholds.lean) verifies the two pairs of limiting thresholds and proves that a suitable event at this time gives a lower bound on the full expected delay. Estimating the probability of that event remains the next part of the proof.
+[`Delay.Observation.two_lengths`](CenteredThresholds.lean) verifies the two pairs of limiting thresholds and proves that a suitable event at this time gives a lower bound on the full expected delay. The [probability estimate](LIMITS.md) completes the argument.
 
 ## First crossing
 
@@ -65,7 +65,7 @@ Eventually every outcome in $B$ satisfies $K_q(t_{\ast})\ge N>K_p(t_{\ast})$. Th
 \Pr(B)\le D_N(H)=\mathbb E_H[T-T_q].
 ```
 
-This implication holds regardless of which other prime tests have passed. It does not yet give the exponential size of $\Pr(B)$. The proposed matching lower bounds in [Section 6](LEADING.md#6-matching-lower-bounds-at-two-lengths) require a joint log-moment limit and a change of measure. Existence of an infinite sequence satisfying the hypotheses remains open here.
+This implication holds regardless of which other prime tests have passed. [`box_lower`](BoxLower.lean) bounds $\Pr(B)$ using the [joint log-moment limits](MomentLimits.lean). Together these give the lower bounds in [Section 6](LEADING.md#6-matching-lower-bounds-at-two-lengths). Existence of an infinite sequence satisfying the hypotheses remains open here.
 
 ## Finite examples
 
