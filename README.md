@@ -1,15 +1,18 @@
 # Integer shifts in Lean 4
 
-How often does a list of integers occupy enough residue classes modulo every prime? These two Lean projects study that question at two scales. One counts quadruples in a finite interval. The other determines when the probability of success stays positive as the interval grows.
+How often does a list of integers occupy enough residue classes modulo every prime? The three Lean projects below count successful lists, determine their limiting density and bound the extra waiting time for all prime tests to pass.
 
 | Result | Main declaration | Toolchain | Verification |
 | --- | --- | --- | --- |
 | [Exact count for four shifts](four_shifts/) | [`FourShifts.degree_four`](four_shifts/FourShifts.lean#L743) | Lean 4.19.0, standard library | [Build and examples](four_shifts/verification.txt) |
 | [Universal density threshold](density_lean/) | [`ShiftDensity.universal_density_threshold`](density_lean/Threshold.lean#L42) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](density_lean/verification.log) |
+| [Cube-root delay](prime_exponent/UPPER.md) | [`Delay.prime_cube_root_theorem`](prime_exponent/CubeRoot.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
+| [Positive normalized limsup](prime_exponent/prime-equivalence.pdf) | [`Delay.prime_delay_iff`](prime_exponent/PrimeCriterion.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
+| [Optimal exponent criterion](prime_exponent/) | [`Delay.optimal_exponent_iff`](prime_exponent/Arithmetic.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/verification.log) |
 
-**[Read the complete formula reference](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
+**[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
-## The two formulas
+## Counting and density
 
 **Exact four-shift count.** Let $F(H)$ count quadruples passing the distinctness test at primes congruent to 1 modulo 8. The full count $U(H)$ is
 
@@ -46,6 +49,30 @@ The **density theorem** explains what happens to a sample of $m$ independent uni
 
 Thus at $N=4$ there are two different answers to two natural questions. Four entries suffice to pass the test. Five entries are needed for a positive limiting probability.
 
+## When does the cube-root exponent matter?
+
+For $N=2^k$, let $q<p$ be the first two primes congruent to 1 modulo $2N$. Draw uniformly with replacement from an interval of $H\ge N$ consecutive integers. Count the extra draws after the test at $q$ passes until all prime tests pass. Write $D_N$ for the supremum of this expected delay over $H$.
+
+The [delay project](prime_exponent/) proves a uniform $O(N^{1/3})$ upper bound. It also characterizes when the exponent is optimal. Set
+
+```math
+y=\frac{q}{N^{4/3}},\qquad R=\frac{p-q}{2N}.
+```
+
+Then [the Lean theorem](prime_exponent/Arithmetic.lean) gives
+
+```math
+\limsup_{k\to\infty}\frac{\log(1+D_N)}{\log N}=\frac13
+```
+
+if and only if, for every $\varepsilon>0$, arbitrarily large $k$ satisfy
+
+```math
+|\log y|+\frac{R^2}{y^3}<\varepsilon\log N.
+```
+
+Whether the primes meet this condition remains open in this work. See the [proof guide](prime_exponent/EXPONENT.md) and the [separate criterion for positive normalized delay](prime_exponent/PrimeCriterion.lean).
+
 ## Reproduce the checks
 
 Install [elan](https://github.com/leanprover/elan) and Git. Each project has its own pinned toolchain. From the repository root, run each block in a shell with Bash available.
@@ -58,8 +85,12 @@ Install [elan](https://github.com/leanprover/elan) and Git. Each project has its
 (cd density_lean && lake update && lake exe cache get && lake build && lake env bash verify.sh)
 ```
 
+```sh
+(cd prime_exponent && lake update && lake exe cache get && lake build && lake env bash verify.sh)
+```
+
 The density project documents its [dependency provenance](density_lean/README.md#reproduce), including the third-party Mathlib cache used for the recorded run. Each project also includes a SHA-256 manifest for its published files.
 
 ## Scope
 
-Lean reports only `propext`, `Classical.choice`, and `Quot.sound` for both main theorems. The formal statements start from explicit residue conditions. The equivalence to a number-field norm formulation, a precise decay rate at the threshold, and claims of research priority are outside these proofs.
+Lean reports only `propext`, `Classical.choice`, and `Quot.sound` for the main theorems. The formal statements start from explicit residue conditions. The equivalence to a number-field norm formulation, a precise decay rate at the threshold, and claims of research priority are outside these proofs.

@@ -1,0 +1,96 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.92in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,graphicx}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{pale}{HTML}{E8F5F4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\fontsize{24}{29}\selectfont\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\hl}[1]{\par\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.96\linewidth}#1\end{minipage}\vspace{4pt}}}\par}
+\begin{document}
+\color{ink}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\heading{Why the cube-root exponent is sharp}
+Draw independent, uniform integers with replacement from $H$ consecutive integers. Every modulus sees the same draws. Let $K_a(t)$ count distinct residues modulo $a$ after $t$ draws, and let $T_a$ be the first time $K_a(t)\ge N$. For two moduli $q<p$, put $T=\max(T_q,T_p)$. We ask how long we wait after $q$ passes.
+
+\hl{\textbf{Theorem.} For every integer $N\ge10^9$, the explicit pair below satisfies
+\[
+       \E[T-T_q]\ \ge\ 10^{-7} N^{1/3}.
+\]
+For $N\ge10^{25}$ the general upper bound is $10^{50}N^{1/3}$. Thus no fixed multiple of $N^\alpha$ with $\alpha<1/3$ can bound the mean delay uniformly over the grid.}
+
+\sub{The two moduli}
+Set $L=N^{1/3}/1000$ and take
+\[
+ j=\lceil 500\,000\,000 L\rceil,\qquad q=1+2Nj,\qquad p=q+2N,\qquad H=pq .
+\]
+These are consecutive points on the grid $1+2Nj$. Since $\gcd(q,2N)=1$, we have $\gcd(p,q)=1$. By the Chinese remainder theorem, the two residues of each draw are independent and uniform. Translating the interval preserves the number of occupied classes.
+
+The construction gives $L\ge1$ and $N^2\le qL^2\le2N^2$ by the ceiling bounds. Choosing $j$ this large keeps the difference in mean collection times small compared with typical fluctuations. We need only a positive lower constant.
+
+\sub{A quantity that measures the remaining work}
+For $a\in\{p,q\}$, define
+\[
+ G_a(k)=\sum_{i=k}^{N-1}\frac{a}{a-i},\qquad
+ D_t=G_p(K_p(t))-G_q(K_q(t)),
+\]
+where an empty sum is zero. At occupancy $k<N$, a fresh residue arrives with probability $(a-k)/a$ and reduces $G_a$ by $a/(a-k)$. Thus the expected decrease is one until completion and zero afterwards.
+
+Write $x_+=\max(x,0)$. Let $\mathcal F_t$ be the information in the first $t$ draws. Convexity of the positive part gives
+\[
+ (D_t)_+\le \mathbf 1_{\{T_q\le t<T\}}+\E[(D_{t+1})_+\mid\mathcal F_t].
+\]
+Indeed, the conditional mean of $D_t$ decreases only when $q$ has finished and $p$ has not. Summing from $t=N$ and using $T_q\ge N$ gives
+\[
+                  \E[(D_N)_+]\le\E[T-T_q].
+\]
+The terminal term vanishes since $(D_t)_+\le G_p(0)\mathbf1_{\{T_p>t\}}$ and the expected decreases telescope to give $\sum_t\PP(T_p>t)\le G_p(0)$.
+
+\newpage
+\heading{From fluctuations to delay}
+\sub{1 \quad Control the initial bias}
+Subtracting the two sums for $D_0$ and using $p-q=2N$ gives
+\[
+ 0\le -D_0=\sum_{i=0}^{N-1}\frac{2Ni}{(q-i)(p-i)}
+ \le \frac{8N^3}{q^2}\le\frac{8L^4}{N}\le \frac{L}{10^6}.
+\]
+Here $q\ge2N$ and $N=10^9L^3$. For $t<N$ both tests are active, so $D_t$ has zero conditional drift and $\E D_N=D_0$.
+
+\sub{2 \quad Bound the fluctuations from both sides}
+Put $X_t=D_{t+1}-D_t$ and $v_t=\E[X_t^2\mid\mathcal F_t]$. Each test's one-step decrease belongs to $[0,2]$. Conditional independence gives, for $t<N$,
+\[
+ \frac{K_q(t)}q\le v_t =
+ \frac{K_q(t)}{q-K_q(t)}+\frac{K_p(t)}{p-K_p(t)}
+ \le \frac{4N}q=:v,\qquad |X_t|\le2 .
+\]
+The chance of a fresh residue at $q$ is at least $1/2$, so $\E K_q(t)\ge t/2$. Expanding the square and summing gives
+\[
+ \frac{L^2}{16}\le\frac{N(N-1)}{4q}\le\E D_N^2,
+ \qquad \E D_t^2\le D_0^2+Nv\le5L^2\quad(0\le t\le N).
+\]
+For $|x|\le2$, expansion and $4dx^3\le 2d^2x^2+2x^4$ imply
+\[
+ (d+x)^4\le d^4+4d^3x+(8d^2+12)x^2 .
+\]
+Applying this with $d=D_t$ and $x=X_t$, the linear term averages to zero. Since $Nv\le4L^2$, summing the resulting inequalities gives
+\[
+ \E D_N^4\le D_0^4+Nv(8\cdot5L^2+12)\le209L^4 .
+\]
+
+\sub{3 \quad Extract a positive delay}
+For $b>0$, splitting at $|x|=b$ gives $x^2\le b|x|+x^4/b^2$. Use $|x|=2x_+-x$ with $b=128L$ and take expectations. The preceding bounds give
+\[
+ 256L\,\E[(D_N)_+]\ge
+ \left(\frac1{16}-\frac{128}{10^6}-\frac{209}{16384}\right)L^2
+ \ge\frac{256}{10^4}L^2 .
+\]
+Therefore $\E[T-T_q]\ge L/10^4=N^{1/3}/10^7$, as claimed.
+
+\hl{\textbf{Lean 4.} See \code{Sharpness.lean} for \code{sharp\_delay}, \code{pair\_bounds} and \code{no\_smaller\_power}. The exponent is sharp for the general grid. The proof leaves open the prime-only case and the proposed limiting constant for a different pair.}
+\end{document}
+

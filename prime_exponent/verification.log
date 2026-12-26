@@ -1,0 +1,110 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Checking Sampling.lean
+Checking Mass.lean
+Checking Concentration.lean
+Checking Curves.lean
+Checking Gap.lean
+Checking Events.lean
+Checking Low.lean
+Checking Blocks.lean
+Checking Balance.lean
+Checking Window.lean
+Checking Expected.lean
+Checking PrimeDelay.lean
+Checking Paths.lean
+Checking Streams.lean
+Checking Hitting.lean
+Checking CubeRoot.lean
+'Delay.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.mu_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.middle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.cube_root_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.delay_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.expected_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.finite_and_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.cube_root_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_cube_root_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+'Delay.grid_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.grid_cube_root_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coupons.lean
+Checking Increment.lean
+Checking MomentStep.lean
+Checking Moments.lean
+Checking Bridge.lean
+Checking Scale.lean
+Checking Witness.lean
+Checking Sharpness.lean
+'Delay.av_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.inc_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.second_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.fourth_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.delay_from_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.scaled_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.scale_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.pair_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.no_smaller_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.sharp_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FloorCost.lean
+Checking FloorSum.lean
+Checking EarlyDelay.lean
+Checking PrimeUpper.lean
+Checking ClosePair.lean
+Checking PrimeTests.lean
+'Delay.middle_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.early_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.early_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.refined_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_refined_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.close_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_integral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TiltStep.lean
+Checking TiltBounds.lean
+Checking BandLower.lean
+Checking Detect.lean
+Checking Geometry.lean
+Checking GapTail.lean
+Checking Budget.lean
+Checking Focus.lean
+Checking Isolate.lean
+Checking PrimePeak.lean
+Checking PrimeCriterion.lean
+'Delay.exp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.exp_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.band_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.detect_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.test_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.compete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.isolated_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.second_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.band_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.peak_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.prime_delay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogLower.lean
+Checking BandGrowth.lean
+Checking LogWeight.lean
+Checking LogDelay.lean
+Checking Exponent.lean
+Checking Arithmetic.lean
+'Delay.gap_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.peak_qualified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.moderate_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.lower_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.band_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.trial_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.qualified_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.reward_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.reward_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.exponent_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.exponent_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.primePenalty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.optimal_exponent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.no_power_saving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed all 60 axiom checks.

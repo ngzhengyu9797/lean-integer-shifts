@@ -1,0 +1,142 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.92in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,graphicx,booktabs}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{pale}{HTML}{E8F5F4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\fontsize{24}{29}\selectfont\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\hl}[1]{\par\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.96\linewidth}#1\end{minipage}\vspace{4pt}}}\par}
+\begin{document}
+\color{ink}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+
+\newcommand{\ee}{\mathrm e}
+\heading{A criterion for cube-root delay}
+{\sffamily\large\color{sea}The first two primes in the progression determine the answer\par}
+
+Let $N=2^k$ with $k\ge1$. Draw integers independently and uniformly, with replacement, from an interval of $H\ge N$ consecutive integers. Every prime sees the same draws. For a modulus $m$, let $K_m(t)$ count distinct residues after $t$ draws.
+
+At 2 require one residue. At each odd prime $m$ require $N/\operatorname{ord}_{2N}(m)$ residues. The primes that require all $N$ residues are precisely those congruent to 1 modulo $2N$. Write $q<p$ for the first and second such primes. Let $T_q$ be the first time $q$ passes and $T$ the first time all primes pass. Set
+\[
+ L=N^{1/3}, \qquad D_N=\sup_{H\ge N}\E_H[T-T_q].
+\]
+The supremum ranges over integer interval lengths. Translation preserves the counts. At $H=N$ the two times agree, so allowing the interval length to vary is essential.
+
+\hl{\textbf{Theorem \quad\code{Delay.prime\_delay\_iff}}\\[3pt]
+The following statements are equivalent.
+\begin{enumerate}
+\item The worst mean delay is a positive fraction of the cube root infinitely often,
+\[
+ \limsup_{k\to\infty}\frac{D_N}{N^{1/3}}>0 .
+\]
+\item There is a fixed real $F\ge1$ such that for arbitrarily large $k$,
+\[
+ \frac{N^{4/3}}{F}\le q\le F N^{4/3},
+ \qquad p-q\le FN.
+\]
+\end{enumerate}}
+
+\sub{What the criterion decides}
+The first prime must be on the right scale \emph{and} the next prime must be nearby along the same subsequence. Since each progression step is $2N$, the gap condition bounds the number of steps by $F/2$. A single $F$ is equivalent to separate fixed positive comparison constants.
+
+The theorem leaves open whether these prime conditions occur infinitely often. It also leaves open the weaker possibility that every smaller power fails while $D_N/N^{1/3}\to0$. For example, the function $N^{1/3}/\log N$ would have this behavior.
+
+\textbf{Verification.} The statement is in \code{PrimeCriterion.lean}. The following pages explain the proof checked by Lean. Formal verification does not establish novelty or independent peer review.
+
+\newpage
+\heading{From two primes to positive delay}
+Assume the prime conditions for fixed $F$ and take $H=pq$. The Chinese remainder theorem gives independent uniform residues at $q$ and $p$ on each draw. All the other prime tests remain active.
+
+\sub{Remaining time and its increments}
+For $m=p,q$ define
+\[
+ G_m(i)=\sum_{j=i}^{N-1}\frac{m}{m-j},\qquad
+ X_t=G_p(K_p(t))-G_q(K_q(t)).
+\]
+The empty sum is zero. At occupancy $i<N$, a new residue has probability $(m-i)/m$ and reduces $G_m$ by $m/(m-i)$. Thus the expected decrease is one until completion. By convexity of the positive part,
+\[
+ (X_t)_+\le\mathbf1_{\{T_q\le t<T\}}+
+     \E[(X_{t+1})_+\mid\text{first }t\text{ draws}].
+\]
+Summing from $t=N$ gives $\E[(X_N)_+]\le\E[T-T_q]$. The remainder tends to zero since it is bounded by $G_p(0)$ times the probability that $p$ is unfinished, and these probabilities are summable by the expected decrease identity.
+
+For $t<N$ write $\xi=X_{t+1}-X_t$. Conditionally on the past it has mean zero, $|\xi|\le2$, and second moment between $K_q(t)/q$ and $4N/q$. The expected increase of $K_q$ is at least $1/2$. The initial bias obeys
+\[
+ 0\le-X_0\le4N^2(p-q)/q^2\le4F^3 L.
+\]
+
+\sub{An exponential moment argument}
+For $0<a\le1/8$, the estimates on page 3 give
+\[
+ \E\ee^{aX_N}\ge\exp\!\left(aX_0+\frac{N(N-1)a^2}{128q}\right),
+ \qquad \E\ee^{2aX_N}\le\exp(2aX_0+16a^2N^2/q).
+\]
+Set $J=256F(4F^3+2)$, $a=J/L$ and $B=16J^2F$. Once $L\ge8J$, the first exponent is at least $-4JF^3+J^2/(256F)=2J\ge2$, and the second is at most $B$.
+
+For every real $x$, $\ee^x\le1+\ee^B x_++\ee^{2x-B}$ by splitting at $x=B$. Taking expectations with $x=aX_N$ now yields
+\[
+ D_N\ge\E[(X_N)_+]\ge \frac{L}{J\ee^B}.
+\]
+This positive fraction depends only on $F$. The constant is deliberately conservative.
+
+\newpage
+\heading{Two estimates for the proof}
+\sub{1 \quad Why the exponential lower bound holds}
+The lower moment needs a variance contribution even though $K_q(t)$ is random. Put $c=a^2/(8q)$ and let $n$ be the remaining number of draws until time $N$. At the current state write $X=X_t$, $K=K_q(t)$. Use the function
+\[
+ U_n(X,K)=\exp\!\left(aX+ncK+\frac{n(n-1)c}{16}\right).
+\]
+Let $\eta$ be the next increase in $K$ and set $b=(n-1)c$. For $|u|\le1/2$, $v\ge0$ we have $\ee^{u+v}\ge1+u+u^2/4+v/2$, using $\ee^u\ge(1+u/2)^2$ and $\ee^u\ge1/2$. With $u=a\xi$ and $v=b\eta$, the conditional expectation satisfies
+\[
+ \E[\ee^{a\xi+b\eta}\mid\text{past}]
+ \ge 1+\frac{a^2K}{4q}+\frac b4
+ \ge \exp(cK+b/8).
+\]
+The last inequality uses $\ee^w\le1+2w$ for $0\le w\le1$. This proves that the expected next $U_{n-1}$ is at least $U_n$. Iteration starts at $K=0$ and ends with $\ee^{aX_N}$. For the upper moment use $\ee^u\le1+u+u^2$ for $|u|\le1$ and the variance upper bound. See \code{TiltStep.lean} and \code{TiltBounds.lean}.
+
+\sub{2 \quad Which tests can account for a large delay?}
+For the reverse direction fix $D\ge1$ and put $W=L/D$. Write $\mu_m(t)=\E K_m(t)$. The earlier upper proof reduces the expected delay, up to an absolute additive constant, to the sum over $N\le t<2N$ of the probabilities that $q$ passes but a later full-quota prime $m=q+2Nr\le H$ with $1\le r\le N^3$ fails. Denote this event by $A_t$.
+
+Here are the estimates reused from the upper proof. For $q\le d\le H$, the mean $\mu_q$ grows by at least $1/100$ at each step, and
+\[
+ \mu_d-\mu_q\ge\frac{(d-q)N^2}{1600d^2},\quad
+ \PP(|K_d-\mu_d|\ge z)z^{12}\le C(1+8N^2/d)^6\quad(z>0).
+\]
+At $x=|\mu_q-N|\ge W$, it suffices to show $\PP(A_t)x^2\le C'W^2$ with $C'$ absolute. Indeed, any band $jW\le x<(j+1)W$ contains $O(W)$ times for $W\ge1$. The sum over bands is $O(W)$ by $\sum_{j\ge1}j^{-2}<\infty$. Lean uses an equivalent telescoping estimate with $u/(W+|u|)$.
+
+\newpage
+\heading{From positive delay to two primes}
+We show that the probability bound on page 3 can fail only if the two prime conditions hold with a constant depending on $D$ alone. This is the step where the actual set of competing primes matters.
+
+\sub{Choosing a deviation}
+Write $\Delta_m=\mu_m-\mu_q$. At a time with $x\ge W$, suppose some competitor $m$ satisfies $\Delta_m\le2(N-\mu_q)$. Then $A_t$ forces an upward deviation of size $z=N-\mu_q=x$ at $d=q$. In this case use index $r'=1$ and bound the whole event at once.
+
+Otherwise, for each $m=q+2Nr$ that fails, use $d=m$, $r'=r$ and $z=\mu_m-N$. In both cases $z\ge x$ and $2z\ge\Delta_m$. The separation inequality of page 3 implies, with $U=N^2/d$,
+\[
+ U^2r'\le6400Nz,\qquad
+ \min(m-q,q)N^2\le12800zq^2.
+\]
+For the first inequality at $d=q$, compare to $q+2N\le2q$. For the second, compare to $\min(m,2q)$. The mean occupancy is nondecreasing in the modulus throughout this range by the same separation inequality.
+
+\sub{A summable bound over the competitors}
+Let $P$ be the probability of the event under consideration. Allow
+\[
+                   P x^2\le W^2\big(N^{-3}+(r')^{-2}\big).
+\]
+The right sides sum to at most $3W^2$ over $1\le r'\le N^3$. If this bound fails, $Pz^{12}>W^{12}/N^3$, which tends to infinity for fixed $D$. Hence $U\ge1$ for large $N$, by concentration. Put $Z=z/W\ge1$ and $V=U/W^2$. Using also $Pz^2>W^2/(r')^2$ gives
+\[
+        Z^{10}\le C(r')^2 V^6,\qquad V^2r'\le6400D^3 Z.
+\]
+Together these yield $Z^7r'\le C(6400D^3)^3$. Thus $Z$ and $r'$ are bounded above and $V$ is bounded away from zero, with constants depending only on $D$.
+
+Consequently $q\le d=O_D(L^4)$ and $z=O_D(L)$. Since $\min(m-q,q)\ge2N$, the second separation bound forces $q\gg_D L^4$ and then $\min(m-q,q)=O_D(N)$. For large $N$ this implies $p-q\le m-q=O_D(N)$, as required.
+
+\hl{\textbf{Conclusion.} Outside this fixed range for the first two primes, $D_N/L\le C_0/D$ for an absolute $C_0$ and all sufficiently large $N$. A positive limsup lets us fix $D$ large enough to force the prime conditions infinitely often.}
+\end{document}
+

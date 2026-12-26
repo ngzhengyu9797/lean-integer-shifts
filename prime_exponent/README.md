@@ -1,0 +1,105 @@
+# The exponent of the extra waiting time
+
+[Optimal exponent theorem](Arithmetic.lean) · [Proof of the logarithmic criterion](EXPONENT.md) · [Positive limsup proof](prime-equivalence.pdf) · [Verification log](verification.log)
+
+How many extra draws can it take for all prime tests to pass once the first prime requiring the full quota has passed? The expected delay is at most a constant times the cube root of the quota for large quotas. Lean verifies two criteria for when this bound is sharp. Both use just the first two primes in one arithmetic progression.
+
+**Open question.** This work leaves undecided whether either prime condition holds infinitely often. Formal verification does not establish research priority or independent peer review.
+
+## Model
+
+Let $N=2^k$ with $k\ge1$. Draw integers independently and uniformly with replacement from an interval of $H\ge N$ consecutive integers. All primes see the same draws. At $2$ require one residue. At each odd prime $m$ require $N/\operatorname{ord}_{2N}(m)$ distinct residues, where the denominator is the multiplicative order of $m$ modulo $2N$.
+
+Let $q<p$ be the first two primes congruent to $1$ modulo $2N$. Each requires $N$ distinct residues. Let $T_q$ be the first time the test at $q$ passes and let $T$ be the first time every prime test passes. Define
+
+```math
+D_N=\sup_{H\ge N}\mathbb E_H[T-T_q].
+```
+
+The supremum ranges over integer interval lengths. This matters because at $H=N$ the two times agree.
+
+## When is the exponent optimal?
+
+Write $y$ for the relative size of the first prime and $R$ for the number of progression steps to the second prime. Define
+
+```math
+y=\frac{q}{N^{4/3}},\qquad R=\frac{p-q}{2N},\qquad A_k=|\log y|+\frac{R^2}{y^3}.
+```
+
+The following statements are equivalent by [`optimal_exponent_iff` and `no_power_saving_iff`](Arithmetic.lean).
+
+1. The logarithmic growth exponent is exactly one third.
+2. For every real $\varepsilon>0$, arbitrarily large $k$ satisfy $A_k<\varepsilon\log N$.
+3. For every real $b<1/3$ and $C>0$, arbitrarily large $k$ admit an integer $H\ge N$ for which $\mathbb E_H[T-T_q]>CN^b$.
+
+In formula form, the first two statements give
+
+```math
+\limsup_{k\to\infty}\frac{\log(1+D_N)}{\log N}=\frac13
+\quad\Longleftrightarrow\quad
+\liminf_{k\to\infty}\frac{A_k}{\log N}=0.
+```
+
+The Lean statement uses the quantifiers in item 2. They handle unbounded sequences directly. Item 3 gives actual interval lengths even if the supremum defining $D_N$ is never attained.
+
+## When is the normalized limsup positive?
+
+[`prime_delay_iff`](PrimeCriterion.lean) proves that
+
+```math
+\limsup_{k\to\infty}\frac{D_N}{N^{1/3}}>0
+```
+
+holds **if and only if** there exists a fixed real $F\ge 1$ such that for infinitely many $k$ both conditions hold together,
+
+```math
+\frac{N^{4/3}}{F}\le q\le F N^{4/3},
+\qquad p-q\le FN.
+```
+
+The first condition fixes the size of the first prime up to constant factors. The second places the next prime within at most $F/2$ steps of size $2N$. The same $F$ must work along the entire subsequence.
+
+This prime condition implies the logarithmic condition since $A_k$ stays bounded along the same subsequence. The distinction matters. A hypothetical delay of order $N^{1/3}/\log N$ would defeat every smaller power even though its normalized limsup is zero.
+
+## How the proof fits together
+
+| Source | Role |
+|---|---|
+| [Hitting](Hitting.lean) and [CubeRoot](CubeRoot.lean) | `expected_integral` identifies the series of waiting probabilities with the expected delay for a uniform stream. The earlier cube-root bound gives summability and a uniform upper bound for $N\ge10^{25}$, sufficient for this limit. |
+| [TiltStep](TiltStep.lean), [TiltBounds](TiltBounds.lean) and [BandLower](BandLower.lean) | At $H=pq$, the Chinese remainder theorem makes the two residue streams independent. Exponential moment estimates for the difference in remaining collection times give a positive lower fraction depending only on $F$. All other tests remain active. |
+| [Detect](Detect.lean), [Geometry](Geometry.lean) and [Budget](Budget.lean) | A large contribution to delay forces a deviation in the number of occupied residues. Twelfth moments and separation of the means constrain the size and distance of any prime responsible for such a contribution. |
+| [Focus](Focus.lean) and [Isolate](Isolate.lean) | Sum the probability estimates over competing primes and times. Without a prime pair in the required range, the normalized mean is eventually small uniformly over $H$. |
+| [PrimePeak](PrimePeak.lean) | `second_spec` proves minimality of the second prime. `worstMean` takes the supremum over interval lengths. `band_peak` transfers the lower bound to this supremum. |
+| [PrimeCriterion](PrimeCriterion.lean) | `peak_band` proves the converse estimate. `prime_delay_iff` combines the two directions with the explicit quantifiers on $F$ and $k$. |
+| [GapTail](GapTail.lean), [BandGrowth](BandGrowth.lean) and [LogWeight](LogWeight.lean) | An exponential probability bound controls the squared gap term. Explicit polynomial estimates control how the constants grow. |
+| [LogLower](LogLower.lean) and [LogDelay](LogDelay.lean) | Scale the exponential moment argument to the actual gap, then bound the loss in logarithmic growth in both directions. |
+| [Exponent](Exponent.lean) and [Arithmetic](Arithmetic.lean) | Pass to the limsup and prove the criterion for finite interval counterexamples to smaller powers. |
+
+For earlier results see the [uniform upper bound](UPPER.md), the [general grid construction](GENERAL.md) and the [refined prime bound](PrimeUpper.lean). The general construction allows the reference modulus to vary freely. Its lower bound does not resolve the prime case.
+
+## Supplementary finite search
+
+The [table of prime pairs](scan/primes.csv) is separate from the Lean proof. In this section $y=q/N^{4/3}$ and $L=N^{1/3}$.
+
+[check.py](scan/check.py) uses Python integers to inspect candidates $1+2^{k+1}j$ in increasing order for each $1\le k\le512$. It stops at the second prime. Every negative result uses a divisor or a failed Fermat congruence. For larger primes the script finds a base $a$ with $a^{(n-1)/2}\equiv-1\bmod n$ and checks that the full power of two dividing $n-1$ exceeds $\sqrt n$. This forces each prime divisor of $n$ to exceed $\sqrt n$ by multiplicative order. Smaller primes are decided by trial division. A zero base or a base equal to the candidate in the CSV denotes elementary trial division.
+
+The [results](scan/results.txt) compare ratios by exact rational cubes. The largest value of $y$ over $84\le k\le512$ is about $5.14477\cdot10^{-7}$ at $k=85$. The [optional SymPy check](scan/crosscheck.txt) agrees on all 512 pairs. It also checks by rational cubes that the additive term $10^{50} L(80y)^{16}$ is below one throughout that last range. The constant term $10^{50}$ is still present. This scan concerns prime positions only and cannot determine the limiting behavior.
+
+## Reproduce
+
+This directory contains all Lean project sources. With Elan and network access, start in this directory.
+
+```sh
+sha256sum -c SHA256SUMS
+lake update
+lake exe cache get
+lake build
+lake env bash verify.sh
+python3 scan/check.py
+python3 scan/crosscheck.py
+```
+
+Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in two batches with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 48 project modules were rebuilt in a clean build directory with warnings treated as errors. All 60 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+
+To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
+

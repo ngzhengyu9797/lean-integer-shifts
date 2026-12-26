@@ -1,0 +1,3 @@
+All 512 pairs agree with the separate SymPy scan.
+For 84 <= k <= 512, the nonconstant term of the Lean upper bound is below 1.
+Its maximum is approximately 2.2933989387215536e-12 at k = 85

@@ -1,0 +1,15 @@
+k range: 1..512. Candidates classified: 97706
+1..512   maximum q/N^(4/3) approx 4.725319133 at k=8, j=15, l=21, gap=6
+   count q >= N^(4/3): 9
+   count 80q <= N^(4/3): 482
+84..512   maximum q/N^(4/3) approx 5.144770873e-07 at k=85, j=87, l=150, gap=63
+   count q >= N^(4/3): 0
+   count 80q <= N^(4/3): 429
+128..512   maximum q/N^(4/3) approx 3.274180926e-11 at k=129, j=144, l=205, gap=61
+   count q >= N^(4/3): 0
+   count 80q <= N^(4/3): 385
+256..512   maximum q/N^(4/3) approx 4.787524784e-24 at k=257, j=147, l=243, gap=96
+   count q >= N^(4/3): 0
+   count 80q <= N^(4/3): 257
+Last k with 80q > N^(4/3): 31
+All comparisons use rational cubes. Ratios in decimal are illustrative.
