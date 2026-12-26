@@ -23,6 +23,8 @@ Then [`Delay.Observation.exact_rates`](ExactRates.lean) proves
 
 At $2q$ the delay therefore matches the worst case on the logarithmic scale. At $pq$ the leading exponent is twice as large, so the expected delay is exponentially smaller. This leaves the exact maximizing length and the prefactors undetermined. Whether such an infinite sequence exists remains open here.
 
+The [classification of optimal lengths](LENGTHS.md) extends this result. An integer length function attains the same leading rate as $2q$ exactly when $H/q\to2$ and $\max(H-2q,0)/(p-q)\to0$ under the same hypotheses.
+
 ## How the lower bounds work
 
 The [upper bounds](SUM.md) control every prime and every time. For a lower bound, one time suffices. At the [first time](OBSERVATION.md) $t$ when the average expected occupancy at $q$ and $p$ reaches $N$, let $K_m$ count occupied classes modulo $m$ and set

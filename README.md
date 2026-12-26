@@ -18,6 +18,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Full expected-delay upper bounds](prime_exponent/SUM.md) | [`Delay.SharpSum.close_upper`](prime_exponent/CloseUpper.lean) · [`close_liminf`](prime_exponent/CloseLog.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/sum-verification.log) |
 | [Observation time and centered thresholds](prime_exponent/OBSERVATION.md) | [`Delay.Observation.two_lengths`](prime_exponent/CenteredThresholds.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/observation-verification.log) |
 | [Exact conditional delay rates](prime_exponent/LIMITS.md) | [`Delay.Observation.exact_rates`](prime_exponent/ExactRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/limits-verification.log) |
+| [Classification of optimal lengths](prime_exponent/LENGTHS.md) | [`Delay.Observation.optimal_lengths`](prime_exponent/OptimalLengths.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/lengths-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -102,6 +103,19 @@ Take any sequence of exponents $k\to\infty$ with $p/q\to1$ and $\log N=o(G)$. Wr
 ```
 
 So $H=2q$ matches the worst-case delay on the logarithmic scale. At $H=pq$ the delay decays with twice the exponential rate. The [proof guide](prime_exponent/LIMITS.md) explains how a single observation time gives matching lower bounds. The existence of an infinite sequence satisfying both hypotheses remains open here.
+
+### Which lengths attain the worst-case rate?
+
+The [classification theorem](prime_exponent/LENGTHS.md) gives all integer lengths $H=H(k)\ge N$ attaining this rate under the same assumptions.
+
+```math
+\frac{-\log D_N(H)}G\to\frac1{16}
+\quad\Longleftrightarrow\quad
+\frac Hq\to2\quad\text{and}\quad
+\frac{\max(H-2q,0)}{p-q}\to0.
+```
+
+For example, $2q-N$ and $2q+1$ both work. The length $p+q$ has $H/q\to2$ but exceeds $2q$ by a full prime gap, so it fails the second condition.
 
 ## Reproduce the checks
 

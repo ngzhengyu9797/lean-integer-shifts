@@ -1,0 +1,24 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Five new modules rebuilt against the compiled dependency chain with warnings treated as errors
+Checking IntervalRigidity.lean
+Checking LengthUpper.lean
+Checking NecessaryLength.lean
+Checking LengthMoments.lean
+Checking OptimalLengths.lean
+'Delay.Profile.early_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.late_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.SharpSum.profile_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.profile_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.tight_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.optimal_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.early_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Shape.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.shape_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.overrun_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.optimal_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.minus_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.plus_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.sum_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with the 218 saved reports for the 87 unchanged modules in limits-verification.log
+Passed all 233 axiom checks.

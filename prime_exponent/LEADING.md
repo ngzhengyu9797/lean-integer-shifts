@@ -34,6 +34,8 @@ The difference between the constants comes from how often two **different** inte
 
 We use $p-q\ge2N$, so $N/q\le\delta/2\to0$. In particular $G=o(S)$, $S=o(N)$ and $G\to\infty$. All estimates below are uniform in the permitted $H$ unless a particular length is specified.
 
+The [classification of optimal lengths](LENGTHS.md) extends this result. An integer length function attains the same leading rate as $2q$ exactly when $H/q\to2$ and $\max(H-2q,0)/(p-q)\to0$ under the same hypotheses.
+
 ## 2. A uniform interval inequality
 
 For real $u\ge v>0$, set $n=\lfloor u/v\rfloor$ and define

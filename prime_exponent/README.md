@@ -43,6 +43,19 @@ For $p/q\to1$ and $\log N=o(G)$, [`exact_rates`](ExactRates.lean) determines the
 
 The [full upper bounds](SUM.md) control all competitors and times. The [matching lower bounds](LIMITS.md) use one [observation time](OBSERVATION.md) and the joint occupancy distribution. See [the full argument](LEADING.md) for the interval estimates, relative mean gap and summation. Existence of an infinite sequence satisfying these hypotheses is open here.
 
+## Which lengths attain the worst-case rate?
+
+The [classification theorem](LENGTHS.md) gives all integer lengths $H=H(k)\ge N$ attaining this rate under the same assumptions.
+
+```math
+\frac{-\log D_N(H)}G\to\frac1{16}
+\quad\Longleftrightarrow\quad
+\frac Hq\to2\quad\text{and}\quad
+\frac{\max(H-2q,0)}{p-q}\to0.
+```
+
+For example, $2q-N$ and $2q+1$ both work. The length $p+q$ has $H/q\to2$ but exceeds $2q$ by a full prime gap, so it fails the second condition.
+
 ## When is the exponent optimal?
 
 Write $y$ for the relative size of the first prime and $R$ for the number of progression steps to the second prime. Define
@@ -125,11 +138,12 @@ python3 -B scan/profile_check.py
 python3 -B scan/relative_check.py
 python3 -B scan/single_check.py
 python3 -B scan/observation_check.py
+python3 -B scan/lengths_check.py
 python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log) and [exact rates](limits-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in ten stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 87 project modules were compiled in dependency order with warnings treated as errors. All 218 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log) and [optimal lengths](lengths-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in eleven stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 92 project modules were compiled in dependency order with warnings treated as errors. All 233 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 
