@@ -2,7 +2,7 @@
 
 [Model and earlier bounds](DECAY.md) · [Lean proof of the interval estimates](IntervalCost.lean) · [Axiom checks](profile-verification.log)
 
-**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2, the relative mean gap (2) in Section 3 and the joint moment estimate (3) in Section 4. The derivation of the waiting-time limits remains to be formalized. The argument has not had independent review. No claim of priority is made.
+**Status.** This is a written proof with a partial Lean formalization. Lean verifies the interval optimization in Section 2, the relative mean gap (2) in Section 3, the joint moment estimate (3) in Section 4 and the single-competitor bound in Section 5. The sums over competitors and times at the claimed rates and the matching lower bounds remain to be formalized. The argument has not had independent review. No claim of priority is made.
 
 ## 1. Statement
 
@@ -144,18 +144,14 @@ All $F$ are $O(j/q)$ pointwise. Expanding the logarithm of the recursion thus co
 
 Fix $N\le t\le2N$. If $q$ passes but a later full-quota prime $d\ge p$ fails, then $K_q(t)>K_d(t)$. We need only consider $d\le H$ because for larger moduli the count equals the number of distinct integers, which is at least $K_q(t)$.
 
-**One competitor.** Put $C=A(u,d/q)\le B$ and $\theta=\delta/2$. Apply the exponential Markov inequality to $K_q-K_d$ using (2) and (3). The quadratic term uses $c_q+c_d-2c_{qd}\le4A/q$ because $c_{qd}\ge1/H$. Thus for a uniform $\eta=O(N/q)$ with $\eta\ge0$,
+**One competitor.** The [Lean proof](SINGLE.md) uses $\theta=\log(1+\delta/2)$ in the exponential Markov bound for $K_q-K_d$. By (1), (2), (3) and the exact interval collision formula, [`single_competitor`](SingleCompetitor.lean) gives
 
 ```math
-\log\Pr(K_q>K_d)
-\le \frac{t(t-1)}q\left[
- -(1-\eta)\theta(A-C)+\theta^2 A+
- O(\theta^3+\theta^2 N/q)\right].
+\Pr(K_q(t)\ge N>K_d(t))\le\exp(-R_\beta G),\qquad
+R_\beta=\beta-\frac\delta2-\frac{\beta}{N}-(2+256e^{3\delta})\frac Nq.
 ```
 
-Replace $C$ by $B$ and factor $1-\eta$ out of the first two terms, at a cost of $O(\eta\theta^2)$ since $A\le1/2$. By (1) the bound is at most $-(1/16-o(1))G$. The error is uniform even when $d$ is far from $q$.
-
-At $H=pq$, $c_q=1/q$ and $c_p=1/p$. Hence $A=(1-1/p)/2$, $A-B=(1-1/r)/2$. Substitution gives the stronger bound $-(1/8-o(1))G$ at this length.
+Take $\beta=1/16$ for any $H\ge d$. If both $q$ and $p$ divide $H$, in particular at $H=pq$, [`single_multiple`](SingleCompetitor.lean) gives $\beta=1/8$. Since $N/q\le\delta/2\to0$, we have $R_\beta=\beta-o(1)$ uniformly. [`eventual_single`](SingleCompetitor.lean) proves the resulting bound for every fixed positive error and all sufficiently large indices.
 
 **Summing competitors.** The identity
 
@@ -221,8 +217,8 @@ since one lag event contributes at least its probability to the expectation. Fir
 
 ## Verification and next step
 
-Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
+Run `lake env bash verify.sh` from this directory after the [project setup](README.md). The seven `Delay.Profile` checks cover the interval inequalities, evaluations and limits. The ten [joint moment checks](joint-verification.log) cover the covariance bound through `joint_mgf`. The 14 [mean gap checks](relative-verification.log) include `relative_mean_gap` and `alternating_series`. The 17 [single-competitor checks](single-verification.log) include `eventual_single`. The earlier finite exponential bounds are proved separately in [DecayRate.lean](DecayRate.lean).
 
 The separate command `python3 -B scan/profile_check.py` checks the interval formulas on 3,023 triples $(q,d,H)$ including coprime composite examples. It also checks the recursion for six small examples by enumerating all words through length four, using exponential weights $2$ and $1/3$. These checks use exact arithmetic. They do not test the asymptotic error estimates.
 
-The next formalization target is the estimate for a single competing prime in Section 5. Combine the verified mean and exponential-moment bounds with the exponential Markov inequality for $K_q-K_d$. The formal results proved here do not by themselves imply either waiting-time limit.
+The next formalization target is to sum the single-competitor estimate over $d\le N^4$ and times $N\le t\le2N$, and prove that the polynomial factor costs $o(G)$ in the exponent when $\log N=o(G)$. The larger moduli and the matching lower bounds require separate arguments.

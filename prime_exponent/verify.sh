@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -46,4 +46,7 @@ done
 for theorem in pair_diff meanScore_eq relative_mean_gap; do
   grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/RelativeGap.log"
 done
-echo 'Passed all 125 axiom checks.'
+for theorem in collision_anti diagonal collision_profile interval_gain multiple_gain markov_step pair_log_bound moment_step gap_error logZ_bound rate_limit exponent_bound rate_arithmetic uniform_bound single_competitor single_multiple eventual_single; do
+  grep -Fqx "'Delay.Joint.Model.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/SingleCompetitor.log"
+done
+echo 'Passed all 142 axiom checks.'

@@ -1,0 +1,69 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Fresh build of the single-competitor theorem and its project dependencies
+Checking Sampling.lean
+Checking Mass.lean
+Checking Concentration.lean
+Checking Curves.lean
+Checking Events.lean
+Checking IntervalCost.lean
+'Delay.Profile.tilt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.tilt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.tilt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.cost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.optimum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.optimum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointCov.lean
+Checking JointHit.lean
+Checking JointTilt.lean
+Checking JointMoment.lean
+'Delay.Joint.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.D_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.R_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.tilted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.centered_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.logMGF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.joint_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClassOrder.lean
+Checking AlternatingGap.lean
+Checking RelativeGap.lean
+'Delay.Relative.law_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.mean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.err_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.tail_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.alternating_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.alternating_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.relative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Relative.corrected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.pair_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.meanScore_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.relative_mean_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairGeometry.lean
+Checking OneTilt.lean
+Checking OneRate.lean
+Checking SingleCompetitor.lean
+'Delay.Joint.Model.collision_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.collision_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.interval_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.multiple_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.markov_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.pair_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.gap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.logZ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.rate_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.single_competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.single_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.eventual_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit including the previous 94 reports
+Passed all 142 axiom checks.
