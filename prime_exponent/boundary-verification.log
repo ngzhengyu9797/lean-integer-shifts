@@ -1,0 +1,39 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Seven new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking BoundaryWitness.lean
+Checking BoundarySmall.lean
+Checking BoundaryTilt.lean
+Checking BoundaryRate.lean
+Checking BoundaryPair.lean
+Checking BoundaryTransition.lean
+Checking BoundaryJump.lean
+'Delay.Observation.Boundary.three_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.quota_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.pool_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.lag_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.small_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.log_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.small_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.linear_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.base_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.base_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.witness_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.boundary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.boundary_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.pair_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.log_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.fraction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.pair_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.sublinear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.next_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Boundary.one_letter_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 305 saved reports from the limits, lengths, offset, ratio and long verification logs for the 108 unchanged modules
+Passed all 333 axiom checks.

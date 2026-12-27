@@ -22,6 +22,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Rates at fixed displacements](prime_exponent/OFFSET.md) | [`Delay.Observation.fixed_displacement`](prime_exponent/OffsetRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/offset-verification.log) |
 | [Rates for all finite limiting ratios above one](prime_exponent/RATIOS.md) | [`Ratio.all_ratios`](prime_exponent/RatioLaw.lean) · [`Ratio.convergence_iff`](prime_exponent/RatioRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/ratio-verification.log) |
 | [Long intervals and uniform bounds](prime_exponent/LONG.md) | [`Delay.Observation.long_interval_rate`](prime_exponent/LongUniform.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/long-verification.log) |
+| [Boundary and one-integer jump](prime_exponent/BOUNDARY.md) | [`Delay.Observation.Boundary.one_letter_jump`](prime_exponent/BoundaryJump.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/boundary-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -158,6 +159,20 @@ Under the same prime assumptions, the [long-interval theorem](prime_exponent/LON
 ```
 
 The result holds for all growth speeds and requires no divisibility conditions. For any fixed error tolerance, the [uniform bound](prime_exponent/LongUniform.lean) eventually applies to every $H\ge Mq$ at once for some positive integer $M$.
+
+### What changes when one integer is added?
+
+For $H/q\to1$ under the same prime assumptions, the [boundary theorem](prime_exponent/BOUNDARY.md) gives $-\log D_N(H)/G\to+\infty$. On the larger scale $N$,
+
+```math
+\frac{-\log D_N(H)}{N}\to0\quad\Longleftrightarrow\quad H>p\ \text{eventually}.
+```
+
+At length $p+1$, the endpoints agree modulo $p$ and differ modulo $q$. Both delays tend to zero, yet [adding this one value](prime_exponent/BoundaryJump.lean) eventually gives
+
+```math
+D_N(p+1)>\exp\!\left(\frac{N}{6\cdot10^{10}}\right)D_N(p)>0.
+```
 
 ## Reproduce the checks
 
