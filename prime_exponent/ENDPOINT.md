@@ -7,7 +7,7 @@ At interval length $H=p+1$, the leading coefficient of the negative log delay is
 \lim \frac{-\log D_N(p+1)}{N^2(p-q)/q^2}=1.}
 ```
 
-The [earlier result](BOUNDARY.md) showed that increasing $H$ from $p$ to $p+1$ increases the expected delay by an exponential factor. This result determines the leading logarithmic term at the longer length. It does not determine a multiplicative prefactor for the delay.
+The [earlier result](BOUNDARY.md) showed that increasing $H$ from $p$ to $p+1$ increases the expected delay by an exponential factor. This result determines the leading logarithmic term at the longer length. The subsequent [prefactor theorem](PREFACTOR.md) determines the delay up to a factor tending to one.
 
 The [growing-offset theorem](TRANSITION.md) extends this limit to all positive $r=o(p-q)$ at length $p+r$.
 

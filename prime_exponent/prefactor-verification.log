@@ -1,0 +1,62 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+New modules rebuilt against compiled dependencies with warnings treated as errors
+Checking PrefVisits.lean
+Checking PrefFinite.lean
+Checking PrefCompare.lean
+Checking PrefLimit.lean
+Checking PrefSwap.lean
+Checking PrefSum.lean
+Checking PrefRecurrence.lean
+Checking PrefRoot.lean
+Checking PrefError.lean
+Checking PrefStep.lean
+Checking PrefPotential.lean
+Checking PrefScale.lean
+Checking PrefAvoid.lean
+Checking PrefRate.lean
+'Delay.Observation.Prefactor.share_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.eventually_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.level_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.share_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.at_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.endpoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.endpoint_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.sum_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.band_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.fresh' depends on axioms: [propext, Quot.sound]
+'Delay.Observation.Prefactor.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.unused_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.unused_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.one_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.log_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.phi_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.stay_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.small_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.clear_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Prefactor.saddle_prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 506 saved reports for the 154 unchanged modules
+Passed all 550 axiom checks.

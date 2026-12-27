@@ -191,4 +191,4 @@ The [pair-count verification log](root-verification.log) covers 23 modules rebui
 
 Run `python3 -B scan/transition_check.py` for 2,211 direct pair counts, 622 comparisons of occupation sums with independent selection and 1,212 checks of both moment bounds across 101 small two-modulus models. The [script](scan/transition_check.py) uses exact fractions. Adding `--plot` regenerates the analytic curve with Matplotlib and NumPy.
 
-The results concern logarithmic equivalents, leaving multiplicative prefactors open. Neither research priority nor independent peer review has been established.
+The [prefactor theorem](PREFACTOR.md) gives a relative estimate at $H=p+1$. Multiplicative prefactors for general lengths remain open. Neither research priority nor independent peer review has been established.

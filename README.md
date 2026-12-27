@@ -26,6 +26,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Logarithmic rate at p + 1](prime_exponent/ENDPOINT.md) | [`Delay.Observation.Endpoint.endpoint_explicit`](prime_exponent/EndpointRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/endpoint-verification.log) |
 | [Positive offsets smaller than the prime gap in the limit](prime_exponent/TRANSITION.md) | [`Delay.Observation.Transition.subgap_explicit`](prime_exponent/TransitionRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/transition-verification.log) |
 | [Square-root transition and pair counts for every H > p](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) | [`RootLaw.pair_count_law`](prime_exponent/RootGlobal.lean) · [`RootLaw.square_root_law`](prime_exponent/RootRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/root-verification.log) |
+| [Multiplicative prefactor at p + 1](prime_exponent/PREFACTOR.md) | [`Prefactor.saddle_prefactor`](prime_exponent/PrefRate.lean) · [`Prefactor.certified`](prime_exponent/PrefRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/prefactor-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -184,6 +185,15 @@ At the longer length, the [exact logarithmic rate](prime_exponent/ENDPOINT.md) i
 ```
 
 Only the endpoints collide modulo $p$. Once they are selected, the proof bounds the probability of avoiding the remaining $p-q-1$ interior pairs that collide modulo $q$.
+
+The [relative estimate](prime_exponent/PREFACTOR.md) determines the delay itself at $H=p+1$. Write $J=p-q-1$, $y=N/H$ and $x=2N/(H-N+\sqrt{(H-N)^2+4(H-2J)N})$. Under the same assumptions, [Lean proves](prime_exponent/PrefRate.lean)
+
+```math
+D_N(p+1)\sim\left(\frac Nq\right)^2(1-x^2)^J
+\left(\frac yx\right)^N\left(\frac{1-y}{1-x}\right)^{H-N}.
+```
+
+The ratio of the two sides tends to one. The [finite bounds](prime_exponent/PREFACTOR.md#finite-certificate) also quantify the error before taking the limit.
 
 ### How far does the endpoint rate persist?
 
