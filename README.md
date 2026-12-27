@@ -25,6 +25,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Boundary and one-integer jump](prime_exponent/BOUNDARY.md) | [`Delay.Observation.Boundary.one_letter_jump`](prime_exponent/BoundaryJump.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/boundary-verification.log) |
 | [Logarithmic rate at p + 1](prime_exponent/ENDPOINT.md) | [`Delay.Observation.Endpoint.endpoint_explicit`](prime_exponent/EndpointRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/endpoint-verification.log) |
 | [Positive offsets smaller than the prime gap in the limit](prime_exponent/TRANSITION.md) | [`Delay.Observation.Transition.subgap_explicit`](prime_exponent/TransitionRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/transition-verification.log) |
+| [Square-root transition and pair counts for every H > p](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) | [`RootLaw.pair_count_law`](prime_exponent/RootGlobal.lean) · [`RootLaw.square_root_law`](prime_exponent/RootRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/root-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -192,14 +193,14 @@ Under the same prime assumptions, Lean verifies that the [endpoint rate persists
 \frac{-\log D_N(p+r)}{N^2(p-q)/q^2}\to1.
 ```
 
-The [written extension](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) proposes one formula for all $H>p$. Let $C_m(H)$ count unordered pairs of distinct integers in the interval agreeing modulo $m$. The proposed logarithmic equivalent is
+The [pair-count law](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) covers every integer length $H>p$ under the same assumptions. Let $C_m(H)$ count unordered pairs of different integers in the interval that agree modulo $m$. Lean proves the logarithmic equivalent
 
 ```math
 -\log D_N(H)\sim\frac{N^2}{H^2}
 \left(\sqrt{C_q(H)}-\sqrt{C_p(H)}\right)^2.
 ```
 
-The proof for larger offsets near $q$ awaits formal verification. The [transition guide](prime_exponent/TRANSITION.md#the-written-extension) separates that argument from the Lean results.
+For $p<H\le 2q$, these counts are $H-q$ and $H-p$. If $r/(p-q)\to c$ for a finite $c\ge0$, [the coefficient](prime_exponent/RootRate.lean) relative to the endpoint rate tends to $(\sqrt{1+c}-\sqrt c)^2$. For example, taking $r=p-q$ gives $3-2\sqrt 2\approx0.1716$. The [general theorem](prime_exponent/RootGlobal.lean) also allows oscillating lengths and unbounded $H/q$.
 
 ## Reproduce the checks
 

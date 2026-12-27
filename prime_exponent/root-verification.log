@@ -1,0 +1,116 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+New modules rebuilt against compiled dependencies with warnings treated as errors
+Checking RootSelect.lean
+Checking RootUniform.lean
+Checking RootBinomial.lean
+Checking RootEdges.lean
+Checking RootMoment.lean
+Checking RootUpper.lean
+Checking RootCost.lean
+Checking RootTilt.lean
+Checking RootActive.lean
+Checking RootQuota.lean
+Checking RootFill.lean
+Checking RootLower.lean
+Checking RootFinite.lean
+Checking RootCompare.lean
+Checking RootLogs.lean
+Checking RootWindow.lean
+Checking RootBounded.lean
+Checking RootOffset.lean
+Checking RootNear.lean
+'Delay.Observation.RootLaw.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.insert_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.eq_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.level_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.draw_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.level_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.bin_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.point_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.bin_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.two_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.mg_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.neg_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.pos_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.mg_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.range_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.subset_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.contest_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.log_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.lower_mg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.base_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.moved_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.tilt_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.active_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.res_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.active_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.active_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.quota_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.lower_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.upper_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.choose_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.offset_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.shape_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.Window.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RootPairs.lean
+Checking RootRatios.lean
+Checking RootGlobal.lean
+Checking RootRate.lean
+'Delay.Observation.RootLaw.short_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.short_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.pairs_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.pair_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.normalized_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.long_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.cell_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.limit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.global_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.pair_count_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.square_root_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.RootLaw.offset_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 417 saved reports for the 131 unchanged modules
+Passed all 506 axiom checks.

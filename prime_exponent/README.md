@@ -129,14 +129,14 @@ Under the same prime assumptions, Lean verifies that the [endpoint rate persists
 \frac{-\log D_N(p+r)}{N^2(p-q)/q^2}\to1.
 ```
 
-The [written extension](TRANSITION.md#one-formula-for-all-longer-intervals) proposes one formula for all $H>p$. Let $C_m(H)$ count unordered pairs of distinct integers in the interval agreeing modulo $m$. The proposed logarithmic equivalent is
+The [pair-count law](TRANSITION.md#one-formula-for-all-longer-intervals) covers every integer length $H>p$ under the same assumptions. Let $C_m(H)$ count unordered pairs of different integers in the interval that agree modulo $m$. Lean proves the logarithmic equivalent
 
 ```math
 -\log D_N(H)\sim\frac{N^2}{H^2}
 \left(\sqrt{C_q(H)}-\sqrt{C_p(H)}\right)^2.
 ```
 
-The proof for larger offsets near $q$ awaits formal verification. The [transition guide](TRANSITION.md#the-written-extension) separates that argument from the Lean results.
+For $p<H\le 2q$, these counts are $H-q$ and $H-p$. If $r/(p-q)\to c$ for a finite $c\ge0$, [the coefficient](RootRate.lean) relative to the endpoint rate tends to $(\sqrt{1+c}-\sqrt c)^2$. For example, taking $r=p-q$ gives $3-2\sqrt 2\approx0.1716$. The [general theorem](RootGlobal.lean) also allows oscillating lengths and unbounded $H/q$.
 
 ## When is the exponent optimal?
 
@@ -231,7 +231,7 @@ python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log), [fixed displacements](offset-verification.log), [general ratios](ratio-verification.log), [long intervals](long-verification.log), [the boundary](boundary-verification.log), [the endpoint](endpoint-verification.log) and [growing offsets](transition-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in seventeen stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 131 project modules were compiled in dependency order with warnings treated as errors. All 417 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log), [fixed displacements](offset-verification.log), [general ratios](ratio-verification.log), [long intervals](long-verification.log), [the boundary](boundary-verification.log), [the endpoint](endpoint-verification.log), [growing offsets](transition-verification.log) and [the pair-count law](root-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in eighteen stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The latest stage rebuilt 23 modules against the compiled dependencies with warnings treated as errors. It combined 89 fresh axiom reports with the 417 saved reports for the 131 unchanged modules. All 506 reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 

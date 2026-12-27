@@ -22,13 +22,13 @@ Whether such an infinite prime sequence exists remains open here.
 
 This includes every fixed positive integer, growing offsets such as $\lfloor\sqrt d\rfloor$, and oscillating offsets satisfying the same condition. The earlier [jump at $p$](BOUNDARY.md) explains why $r=0$ is excluded.
 
-**Written extension, awaiting formal verification and review.** The [proof below](#the-written-extension) gives a single expression for the entire range $1\le r\le 2q-p$.
+**Lean-verified transition.** [`square_root_law`](RootRate.lean) gives a single expression for the entire range $1\le r\le 2q-p$.
 
 ```math
 -\log D_N(p+r)\sim \frac{N^2}{(p+r)^2}\left(\sqrt{d+r}-\sqrt r\right)^2.
 ```
 
-In particular, if $r/d\to c$ with $0\le c<\infty$, the coefficient relative to $W$ tends to
+In particular, [`offset_limit`](RootRate.lean) proves that if $r/d\to c$ with $0\le c<\infty$, the coefficient relative to $W$ tends to
 
 ```math
 f(c)=\left(\sqrt{1+c}-\sqrt c\right)^2
@@ -39,7 +39,7 @@ f(c)=\left(\sqrt{1+c}-\sqrt c\right)^2
 
 The chart evaluates the formula. The point at zero is the limit through positive offsets. For $c=1/8$ the coefficient is $1/2$, and for $c=1$ it is $3-2\sqrt2$. If $d=o(r)$ and $r=o(q)$, the formula becomes $N^2d^2/(4q^2r)$. A [pair-count version](#one-formula-for-all-longer-intervals) also covers $H>2q$.
 
-## What Lean proves
+## The small-offset proof
 
 The proof uses the actual dependence between prime tests. If $H\le2m$, every residue class modulo $m$ occurs at most twice. For a set $S$ of seen integers, let $X_m$ count pairs $\{i,i+m\}$ contained in $S$. Then [`residue_count`](TransitionCount.lean) gives $K_m=|S|-X_m$, where $K_m$ counts the occupied residues. When $q$ passes and a full-quota competitor $m\ge p$ fails, $X_m>X_q$ and $N\le|S|\le2N$.
 
@@ -64,9 +64,18 @@ D_N(H)\ge\frac{\ell^2}{4}(1-v^2)^{j-1}.
 
 Start from the [endpoint argument](ENDPOINT.md) with $0$ and $H-1$ present. Require $p-q$ to be absent as well. Swap the values $H-1$ and $p$ throughout the draws. Uniform sampling is preserved, $q$ still has $N$ distinct residues, and $0,p$ agree modulo $p$. For $r=o(d)$, $j/d\to1$ and $v/(N/q)\to1$. The [scale calculations](TransitionScale.lean) and [logarithmic bounds](TransitionLimits.lean) make the contribution of the prefactor negligible and give the other limit.
 
-## The written extension
+## The square-root transition
 
-This section is a mathematical argument for the remaining transition. The estimates using independent selection, the change of probability measure and the final synthesis have not been checked in Lean.
+The proof below explains the method. The formal proof uses explicit finite bounds, with slightly different constants and a direct comparison of exponential weights. In particular, the argument does not assume independent outcomes for the two primes.
+
+| Step | Formal proof |
+| --- | --- |
+| Convert between uniform draws, fixed-size subsets and independent selection | [RootUniform](RootUniform.lean), [RootBinomial](RootBinomial.lean) |
+| Control pairs sharing an endpoint and bound every competitor | [RootMoment](RootMoment.lean), [RootUpper](RootUpper.lean) |
+| Obtain a strict advantage for the second prime in the number of completed pairs | [RootTilt](RootTilt.lean) |
+| Fill the remaining quota using the independent middle interval | [RootQuota](RootQuota.lean), [RootFill](RootFill.lean), [RootFinite](RootFinite.lean) |
+| Bound the logarithm and remove restrictions on the offset when $H/q\to1$ | [RootLogs](RootLogs.lean), [RootBounded](RootBounded.lean), [RootNear](RootNear.lean) |
+| Combine all interval lengths | [RootPairs](RootPairs.lean), [RootRatios](RootRatios.lean), [RootGlobal](RootGlobal.lean) |
 
 ### Switching from draws to subsets
 
@@ -101,7 +110,7 @@ Choosing $z=\sqrt{A/B}$ gives an upper bound $e^{-J_0}$ on $\Pr_x(Z>0)$ since $x
 
 ### A matching lower bound when r is comparable to or larger than d
 
-Take $m=p$ so $C=B$. It suffices to treat $B/A\ge c_0>0$ along a subsequence. When $B/A\to0$, the Lean theorem applies and $J_0\sim W$. Any sequence has a subsequence on which $B/A$ converges.
+Take $m=p$ so $C=B$. It suffices to treat $B/A\ge c_0>0$ along a subsequence. When $B/A\to0$, the [small-offset result](TransitionRate.lean) applies and $J_0\sim W$. Any sequence has a subsequence on which $B/A$ converges.
 
 Choose $x$ to solve $Hx-Ax^2=N$. The left side is at most $N$ at $N/H$ and at least $N$ at $2N/H$ eventually. Take the root in that interval. Then $x\sim N/H$. Define
 
@@ -161,7 +170,7 @@ C_m(H)=\sum_{j\ge1}(H-jm)_+
 =h_m H-\frac{m h_m(h_m+1)}2,\qquad h_m=\left\lfloor\frac{H-1}{m}\right\rfloor.
 ```
 
-The written extension and earlier results together give, for arbitrary integer lengths $H>p$,
+[`pair_count_law`](RootGlobal.lean) applies to arbitrary sequences of integer lengths $H>p$. It allows repeated exponents and does not require $H/q$ to converge. The Lean definition [`pairs`](RootPairs.lean) uses $\lfloor H/m\rfloor$ in place of $h_m$. When $m$ divides $H$ this adds a zero term, and otherwise the two floors coincide. The result is
 
 ```math
 \boxed{\displaystyle -\log D_N(H)\sim
@@ -178,8 +187,8 @@ For a finite limit $u>1$, take $n<u\le n+1$, $T=n(n+1)/2$ and $Z_k=T+\min(\max((
 
 ## Verification and scope
 
-The [Lean log](transition-verification.log) covers eight new modules rebuilt against compiled dependencies. The combined check uses 49 fresh reports and 368 saved reports for the unchanged modules. See the [build commands](README.md#reproduce).
+The [pair-count verification log](root-verification.log) covers 23 modules rebuilt against compiled dependencies with warnings treated as errors. The combined audit checks 89 fresh reports and 417 saved reports for the 131 unchanged modules, including the [small-offset proof](transition-verification.log). See the [build commands](README.md#reproduce).
 
 Run `python3 -B scan/transition_check.py` for 2,211 direct pair counts, 622 comparisons of occupation sums with independent selection and 1,212 checks of both moment bounds across 101 small two-modulus models. The [script](scan/transition_check.py) uses exact fractions. Adding `--plot` regenerates the analytic curve with Matplotlib and NumPy.
 
-The full pair-count equivalence is a written proof proposal. Its new independent-selection argument awaits formal verification. The results concern logarithmic equivalents, leaving multiplicative prefactors open. Neither research priority nor independent peer review has been established.
+The results concern logarithmic equivalents, leaving multiplicative prefactors open. Neither research priority nor independent peer review has been established.
