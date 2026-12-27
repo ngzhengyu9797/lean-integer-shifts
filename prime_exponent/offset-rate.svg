@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 438" width="880" height="438" role="img" aria-labelledby="title desc">
+  <title id="title">Conditional exponential decay rate by displacement</title>
+  <desc id="desc">The rate stays at one sixteenth up to zero gaps, rises quadratically through one quarter at one gap, and stays at nine sixteenths from two gaps onward.</desc>
+  <rect width="880" height="438" fill="#f8fafc" rx="14"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#193047">
+    <text x="28" y="36" font-size="21" font-weight="bold">Decay rate of the expected delay</text>
+    <path d="M90 80 H810 M90 230 H810 M90 320 H810" stroke="#c7d3df" fill="none"/>
+    <path d="M270 80 V350 M450 80 V350 M630 80 V350" stroke="#a1b3c5" stroke-dasharray="5 5"/>
+    <path d="M90 62 V350 H810" fill="none" stroke="#6f8397" stroke-width="1.5"/>
+    <g text-anchor="end" font-size="17">
+      <text x="76" y="86">9/16</text><text x="76" y="236">1/4</text>
+      <text x="76" y="326">1/16</text><text x="76" y="356">0</text>
+    </g>
+    <!-- X = 270 + 180 lambda, Y = 350 - 480 I(lambda). -->
+    <path d="M90 320 H270 Q450 260 630 80 H810" stroke="#00786a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <g fill="#fff" stroke="#00786a" stroke-width="4">
+      <circle cx="270" cy="320" r="6"/><circle cx="450" cy="230" r="6"/><circle cx="630" cy="80" r="6"/>
+    </g>
+    <g font-size="17" font-weight="bold" fill="#005a50">
+      <text x="173" y="301">H = 2q</text>
+      <text x="464" y="253">H = p + q</text>
+      <text x="646" y="110">H = 2p</text>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="90" y="376">−1</text><text x="270" y="376">0</text><text x="450" y="376">1</text>
+      <text x="630" y="376">2</text><text x="810" y="376">3</text>
+      <text x="450" y="414" font-size="18">Displacement from 2q in prime gaps, λ = (H − 2q)/(p − q)</text>
+    </g>
+  </g>
+</svg>

@@ -29,7 +29,7 @@ The [previous theorem](ExactRates.lean) gives $1/16$ for the supremum of the exp
 | $2q+C$ for any fixed nonnegative integer $C$ | Yes | $p-q\ge2N$, so $C/(p-q)\to0$. |
 | $p+q$ | No | $H/q\to2$, but the positive excess equals one full gap. |
 
-All three cases are proved in [OptimalLengths.lean](OptimalLengths.lean). In particular, convergence of $H/q$ alone does not characterize the rate. The last example rules out the rate $1/16$ without assigning a different exact rate.
+All three cases are proved in [OptimalLengths.lean](OptimalLengths.lean). In particular, convergence of $H/q$ alone does not characterize the rate. The [fixed-displacement theorem](OFFSET.md) gives the exact rate $1/4$ at $H=p+q$ and covers every fixed offset in units of $p-q$.
 
 ## Why the two sides differ
 

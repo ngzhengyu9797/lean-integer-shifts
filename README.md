@@ -19,6 +19,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Observation time and centered thresholds](prime_exponent/OBSERVATION.md) | [`Delay.Observation.two_lengths`](prime_exponent/CenteredThresholds.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/observation-verification.log) |
 | [Exact conditional delay rates](prime_exponent/LIMITS.md) | [`Delay.Observation.exact_rates`](prime_exponent/ExactRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/limits-verification.log) |
 | [Classification of optimal lengths](prime_exponent/LENGTHS.md) | [`Delay.Observation.optimal_lengths`](prime_exponent/OptimalLengths.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/lengths-verification.log) |
+| [Rates at fixed displacements](prime_exponent/OFFSET.md) | [`Delay.Observation.fixed_displacement`](prime_exponent/OffsetRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/offset-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -116,6 +117,17 @@ The [classification theorem](prime_exponent/LENGTHS.md) gives all integer length
 ```
 
 For example, $2q-N$ and $2q+1$ both work. The length $p+q$ has $H/q\to2$ but exceeds $2q$ by a full prime gap, so it fails the second condition.
+
+### How does the rate change beyond 2q?
+
+For a fixed real $\lambda$, take $H=\lfloor 2q+\lambda(p-q)\rfloor$. Under the same sequence assumptions, the [fixed-displacement theorem](prime_exponent/OFFSET.md) gives
+
+```math
+\lim\frac{-\log D_N(H)}{G}
+=\frac{\bigl(1+\min(\max(\lambda,0),2)\bigr)^2}{16}.
+```
+
+The rate rises from $1/16$ at $H=2q$ to $1/4$ at $H=p+q$ and $9/16$ at $H=2p$. It stays at $9/16$ for every fixed $\lambda\ge2$. The formula also holds when $(H-2q)/(p-q)$ merely converges to $\lambda$.
 
 ## Reproduce the checks
 

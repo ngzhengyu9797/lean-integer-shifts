@@ -1,0 +1,29 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Five new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking OffsetProfile.lean
+Checking OffsetTilt.lean
+Checking OffsetUpper.lean
+Checking OffsetLower.lean
+Checking OffsetRates.lean
+'Delay.Observation.clipped_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.mass_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.free_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.free_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Joint.Model.free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Band.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Band.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.beta_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.coeff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.offset_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Band.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.offset_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.scaled_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.offset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.band_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.profile_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.offset_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.floor_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.fixed_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.sum_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 233 saved reports from limits-verification.log and lengths-verification.log for the 92 unchanged modules
+Passed all 253 axiom checks.

@@ -5,7 +5,7 @@ lean --version
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
-for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor CompetitorSum DelayEnvelope CloseUpper CloseLog Observation CrossingLimit ThresholdGap CenteredThresholds MomentInputs ScaledMoment MomentLimits TiltBox BoxLower ExactRates IntervalRigidity LengthUpper NecessaryLength LengthMoments OptimalLengths; do
+for module in Sampling Mass Concentration Curves Gap Events Low Blocks Balance Window Expected PrimeDelay Paths Streams Hitting CubeRoot Grid Coupons Increment MomentStep Moments Bridge Scale Witness Sharpness FloorCost FloorSum EarlyDelay PrimeUpper ClosePair PrimeTests TiltStep TiltBounds BandLower Detect Geometry GapTail Budget Focus Isolate PrimePeak PrimeCriterion LogLower BandGrowth LogWeight LogDelay Exponent Arithmetic Barrier FastLag Vanishing PrimeScale SummableTail ExpBlocks Separation LagExp ExpUpper Collision ExpLower PrimeDecay DecayRate IntervalCost JointCov JointHit JointTilt JointMoment ClassOrder AlternatingGap RelativeGap PairGeometry OneTilt OneRate SingleCompetitor CompetitorSum DelayEnvelope CloseUpper CloseLog Observation CrossingLimit ThresholdGap CenteredThresholds MomentInputs ScaledMoment MomentLimits TiltBox BoxLower ExactRates IntervalRigidity LengthUpper NecessaryLength LengthMoments OptimalLengths OffsetProfile OffsetTilt OffsetUpper OffsetLower OffsetRates; do
   echo "Checking $module.lean"
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module.log"
 done
@@ -61,4 +61,7 @@ done
 for theorem in Profile.early_tilt Profile.late_tilt Profile.rigidity SharpSum.profile_local Observation.profile_upper Observation.tight_tilt Observation.optimal_shape Observation.early_collisions Observation.Shape.limits Observation.shape_optimal Observation.overrun_eq Observation.optimal_lengths Observation.minus_quota Observation.plus_constant Observation.sum_fails; do
   grep -Fqx "'Delay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/OptimalLengths.log"
 done
-echo 'Passed all 233 axiom checks.'
+for theorem in Observation.clipped_gap Observation.mass_difference Joint.Model.free_log Joint.Model.free_exponent Joint.Model.free_bound Observation.Band.gain Observation.Band.local_bound Observation.beta_limit Observation.coeff_limit Observation.offset_upper Observation.Band.collisions Observation.offset_moments Observation.scaled_box Observation.offset_lower Observation.band_rate Observation.profile_cases Observation.offset_rate Observation.floor_offset Observation.fixed_displacement Observation.sum_rate; do
+  grep -Fqx "'Delay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/OffsetRates.log"
+done
+echo 'Passed all 253 axiom checks.'
