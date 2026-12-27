@@ -1,0 +1,33 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Five new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking LongProfile.lean
+Checking LongBounds.lean
+Checking LongMoments.lean
+Checking LongRate.lean
+Checking LongUniform.lean
+'Delay.Profile.mass_gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.floor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.contrast_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Profile.tilt_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.mass_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.both_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.mass_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.contrast_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.tilt_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.long_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.both_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Long.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.unbounded_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.range_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.uniform_of_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.uniform_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.all_long_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.long_interval_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 281 saved reports from the limits, lengths, offset and ratio verification logs for the 103 unchanged modules
+Passed all 305 axiom checks.

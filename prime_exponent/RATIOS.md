@@ -59,7 +59,7 @@ R_k(H)=\frac{(m(m-1)/2+c_k)^2}{2m^3(m-1)}+o(1).
 | 4 | $3/32$ | $25/96$ | $4(p-q)$ |
 | General $m$ | $(m-1)/(8m)$ | $(m+1)^2/(8m(m-1))$ | $m(p-q)$ |
 
-The endpoint values follow by inserting $0$ and $m$ into the formula. Every intermediate rate can be realized with a fixed displacement. The case $m=2$ recovers the [earlier result](OFFSET.md). The case $H=pq$ has unbounded $H/q$ and is covered by a [separate theorem](LIMITS.md).
+The endpoint values follow by inserting $0$ and $m$ into the formula. Every intermediate rate can be realized with a fixed displacement. The case $m=2$ recovers the [earlier result](OFFSET.md). For $H/q\to\infty$, including $H=pq$, the [long-interval theorem](LONG.md) gives a single rate of $1/8$.
 
 ## How the proof works
 
@@ -106,4 +106,4 @@ Because $Z_k$ is positive, taking the positive square root recovers its limit wh
 
 The [recorded build](ratio-verification.log) compiled six new modules with Lean 4.27.0 against existing dependencies. The audit checks 28 new axiom reports and 253 saved reports for unchanged modules. The [project instructions](README.md#reproduce) include the full build.
 
-Run `python3 -B scan/ratio_check.py` for 15,230 exact finite pair-count and gain checks across $n=1$ through $9$, including composite moduli. Add `--plot` to regenerate the chart. The finite checks test arithmetic identities. Lean proves the conditional limits. These results leave the case $u=1$, general divergent ratios, multiplicative prefactors and the exact maximizing integer length unresolved. Research priority and independent review remain unestablished.
+Run `python3 -B scan/ratio_check.py` for 15,230 exact finite pair-count and gain checks across $n=1$ through $9$, including composite moduli. Add `--plot` to regenerate the chart. The finite checks test arithmetic identities. Lean proves the conditional limits. These results leave the case $u=1$, multiplicative prefactors and the exact maximizing integer length unresolved. Research priority and independent review remain unestablished.

@@ -21,6 +21,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Classification of optimal lengths](prime_exponent/LENGTHS.md) | [`Delay.Observation.optimal_lengths`](prime_exponent/OptimalLengths.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/lengths-verification.log) |
 | [Rates at fixed displacements](prime_exponent/OFFSET.md) | [`Delay.Observation.fixed_displacement`](prime_exponent/OffsetRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/offset-verification.log) |
 | [Rates for all finite limiting ratios above one](prime_exponent/RATIOS.md) | [`Ratio.all_ratios`](prime_exponent/RatioLaw.lean) · [`Ratio.convergence_iff`](prime_exponent/RatioRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/ratio-verification.log) |
+| [Long intervals and uniform bounds](prime_exponent/LONG.md) | [`Delay.Observation.long_interval_rate`](prime_exponent/LongUniform.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/long-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -146,6 +147,17 @@ At an integer $u=m\ge2$, put $c=\min(\max((H-mq)/(p-q),0),m)$. Then
 ```
 
 The rate converges exactly when $c$ converges. For example, $3q$ and $3p$ both have limiting ratio 3, but their rates are $1/12$ and $1/3$ respectively.
+
+### What if the interval grows faster than the first prime?
+
+Under the same prime assumptions, the [long-interval theorem](prime_exponent/LONG.md) gives
+
+```math
+\frac Hq\to\infty\quad\Longrightarrow\quad
+\frac{-\log D_N(H)}G\to\frac18.
+```
+
+The result holds for all growth speeds and requires no divisibility conditions. For any fixed error tolerance, the [uniform bound](prime_exponent/LongUniform.lean) eventually applies to every $H\ge Mq$ at once for some positive integer $M$.
 
 ## Reproduce the checks
 

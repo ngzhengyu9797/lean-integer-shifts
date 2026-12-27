@@ -30,7 +30,7 @@ For any fixed real $\lambda$, let $H=\lfloor 2q+\lambda(p-q)\rfloor$. Then [`fix
 
 The formulas agree at both endpoints. [`offset_rate`](OffsetRates.lean) allows any integer length function with $(H-2q)/(p-q)\to\lambda$. For fixed $\lambda$, the length is eventually positive and larger than $N$. Rounding changes the normalized displacement by at most $1/(p-q)$, which tends to zero because $p-q\ge2N$.
 
-The last row concerns **fixed** displacements. It cannot be applied to $H=pq$, whose normalized displacement diverges and whose rate is [separately proved](LIMITS.md) to be $1/8$. These results concern leading logarithmic rates. They leave the prefactors and the exact maximizing length undetermined. Existence of an infinite sequence meeting both prime hypotheses remains open here.
+The last row concerns **fixed** displacements. It cannot be applied to $H=pq$, whose normalized displacement diverges and whose rate is $1/8$ by the [long-interval theorem](LONG.md) for $H/q\to\infty$. These results concern leading logarithmic rates. They leave the prefactors and the exact maximizing length undetermined. Existence of an infinite sequence meeting both prime hypotheses remains open here.
 
 The [general ratio theorem](RATIOS.md) extends this calculation to every finite limiting ratio $u>1$. Each integer $m\ge2$ has a transition from $mq$ to $mp$.
 
