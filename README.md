@@ -24,6 +24,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Long intervals and uniform bounds](prime_exponent/LONG.md) | [`Delay.Observation.long_interval_rate`](prime_exponent/LongUniform.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/long-verification.log) |
 | [Boundary and one-integer jump](prime_exponent/BOUNDARY.md) | [`Delay.Observation.Boundary.one_letter_jump`](prime_exponent/BoundaryJump.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/boundary-verification.log) |
 | [Logarithmic rate at p + 1](prime_exponent/ENDPOINT.md) | [`Delay.Observation.Endpoint.endpoint_explicit`](prime_exponent/EndpointRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/endpoint-verification.log) |
+| [Positive offsets smaller than the prime gap in the limit](prime_exponent/TRANSITION.md) | [`Delay.Observation.Transition.subgap_explicit`](prime_exponent/TransitionRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/transition-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -182,6 +183,23 @@ At the longer length, the [exact logarithmic rate](prime_exponent/ENDPOINT.md) i
 ```
 
 Only the endpoints collide modulo $p$. Once they are selected, the proof bounds the probability of avoiding the remaining $p-q-1$ interior pairs that collide modulo $q$.
+
+### How far does the endpoint rate persist?
+
+Under the same prime assumptions, Lean verifies that the [endpoint rate persists](prime_exponent/TRANSITION.md) for every positive integer offset $r=o(p-q)$, including growing offsets.
+
+```math
+\frac{-\log D_N(p+r)}{N^2(p-q)/q^2}\to1.
+```
+
+The [written extension](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) proposes one formula for all $H>p$. Let $C_m(H)$ count unordered pairs of distinct integers in the interval agreeing modulo $m$. The proposed logarithmic equivalent is
+
+```math
+-\log D_N(H)\sim\frac{N^2}{H^2}
+\left(\sqrt{C_q(H)}-\sqrt{C_p(H)}\right)^2.
+```
+
+The proof for larger offsets near $q$ awaits formal verification. The [transition guide](prime_exponent/TRANSITION.md#the-written-extension) separates that argument from the Lean results.
 
 ## Reproduce the checks
 

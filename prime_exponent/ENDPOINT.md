@@ -9,6 +9,8 @@ At interval length $H=p+1$, the leading coefficient of the negative log delay is
 
 The [earlier result](BOUNDARY.md) showed that increasing $H$ from $p$ to $p+1$ increases the expected delay by an exponential factor. This result determines the leading logarithmic term at the longer length. It does not determine a multiplicative prefactor for the delay.
 
+The [growing-offset theorem](TRANSITION.md) extends this limit to all positive $r=o(p-q)$ at length $p+r$.
+
 ## Assumptions and notation
 
 In the [shared-draw model](README.md#model), let $N=2^k$ and let $q<p$ be the first two primes congruent to $1$ modulo $2N$. Each requires $N$ distinct residues. On independent uniform draws with replacement from the integers $0,\ldots,H-1$, let $T_q$ be the time when the test at $q$ passes and $T$ the time when every prime test passes. Write

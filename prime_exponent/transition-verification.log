@@ -1,0 +1,61 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Eight new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking TransitionSwap.lean
+Checking TransitionCount.lean
+Checking TransitionMoment.lean
+Checking TransitionLocal.lean
+Checking TransitionWitness.lean
+Checking TransitionScale.lean
+Checking TransitionLimits.lean
+Checking TransitionRate.lean
+'Delay.Observation.Transition.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.keep_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.no_new_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.residue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.negative_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.negative_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.positive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.negative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.contest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.extra_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.finite_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.len_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.lo_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.hi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.cost_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.bound_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.Near.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.near_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.subgap_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.fixed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.tilt_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.best_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Transition.profile_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 368 saved reports from the limits, lengths, offset, ratio, long, boundary and endpoint verification logs for the 123 unchanged modules
+Passed all 417 axiom checks.
