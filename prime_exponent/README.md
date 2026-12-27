@@ -69,6 +69,25 @@ The rate rises from $1/16$ at $H=2q$ to $1/4$ at $H=p+q$ and $9/16$ at $H=2p$. I
 
 ![Exponential rate by displacement in prime gaps](offset-rate.svg)
 
+## What happens at other interval ratios?
+
+Under the same sequence assumptions, suppose $H/q\to u$ for a fixed real $u>1$. For $n<u<n+1$, the [general theorem](RATIOS.md) gives
+
+```math
+\frac{-\log D_N(H)}G\longrightarrow
+\frac{n(n+1)^2}{8u^2(2u-n-1)}.
+```
+
+At an integer $u=m\ge2$, put $c=\min(\max((H-mq)/(p-q),0),m)$. Then
+
+```math
+\frac{-\log D_N(H)}G=\frac{(m(m-1)/2+c)^2}{2m^3(m-1)}+o(1).
+```
+
+The rate converges exactly when $c$ converges. For example, $3q$ and $3p$ both have limiting ratio 3, but their rates are $1/12$ and $1/3$ respectively.
+
+![Decay rates across finite ratios and the transition at 3](ratio-rates.svg)
+
 ## When is the exponent optimal?
 
 Write $y$ for the relative size of the first prime and $R$ for the number of progression steps to the second prime. Define
@@ -153,11 +172,12 @@ python3 -B scan/single_check.py
 python3 -B scan/observation_check.py
 python3 -B scan/lengths_check.py
 python3 -B scan/offset_check.py
+python3 -B scan/ratio_check.py
 python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log) and [fixed displacements](offset-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in twelve stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 97 project modules were compiled in dependency order with warnings treated as errors. All 253 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log), [fixed displacements](offset-verification.log) and [general ratios](ratio-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in thirteen stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 103 project modules were compiled in dependency order with warnings treated as errors. All 281 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 

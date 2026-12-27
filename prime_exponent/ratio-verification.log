@@ -1,0 +1,38 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Six new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking RatioCell.lean
+Checking RatioUpper.lean
+Checking RatioMoments.lean
+Checking RatioLower.lean
+Checking RatioLaw.lean
+Checking RatioRates.lean
+'Delay.Observation.Ratio.Cell.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.mass_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Window.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.mass_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Window.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Window.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.exponent_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.net_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Window.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.Limits.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.all_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.integer_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.convergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.interior_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.integer_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.rounded_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Ratio.integer_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 253 saved reports from limits-verification.log, lengths-verification.log and offset-verification.log for the 97 unchanged modules
+Passed all 281 axiom checks.

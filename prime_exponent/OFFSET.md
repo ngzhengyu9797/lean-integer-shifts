@@ -32,6 +32,8 @@ The formulas agree at both endpoints. [`offset_rate`](OffsetRates.lean) allows a
 
 The last row concerns **fixed** displacements. It cannot be applied to $H=pq$, whose normalized displacement diverges and whose rate is [separately proved](LIMITS.md) to be $1/8$. These results concern leading logarithmic rates. They leave the prefactors and the exact maximizing length undetermined. Existence of an infinite sequence meeting both prime hypotheses remains open here.
 
+The [general ratio theorem](RATIOS.md) extends this calculation to every finite limiting ratio $u>1$. Each integer $m\ge2$ has a transition from $mq$ to $mp$.
+
 ## Why the rate changes
 
 Write $u=H/q$, $r=p/q$, $\delta=r-1$, $x=(H-2q)/(p-q)$ and $z=1+\min(\max(x,0),2)$. We have $u=2+\delta x\to2$. Eventually $p\le H<3q$, so the only possible positive distances between distinct integers that agree modulo $q$ are $q$ and $2q$. The analogous statement holds at $p$. Counting the pairs at each distance gives the two [interval masses](LEADING.md#2-a-uniform-interval-inequality)

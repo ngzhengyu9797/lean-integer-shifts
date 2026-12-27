@@ -20,6 +20,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Exact conditional delay rates](prime_exponent/LIMITS.md) | [`Delay.Observation.exact_rates`](prime_exponent/ExactRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/limits-verification.log) |
 | [Classification of optimal lengths](prime_exponent/LENGTHS.md) | [`Delay.Observation.optimal_lengths`](prime_exponent/OptimalLengths.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/lengths-verification.log) |
 | [Rates at fixed displacements](prime_exponent/OFFSET.md) | [`Delay.Observation.fixed_displacement`](prime_exponent/OffsetRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/offset-verification.log) |
+| [Rates for all finite limiting ratios above one](prime_exponent/RATIOS.md) | [`Ratio.all_ratios`](prime_exponent/RatioLaw.lean) · [`Ratio.convergence_iff`](prime_exponent/RatioRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/ratio-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -128,6 +129,23 @@ For a fixed real $\lambda$, take $H=\lfloor 2q+\lambda(p-q)\rfloor$. Under the s
 ```
 
 The rate rises from $1/16$ at $H=2q$ to $1/4$ at $H=p+q$ and $9/16$ at $H=2p$. It stays at $9/16$ for every fixed $\lambda\ge2$. The formula also holds when $(H-2q)/(p-q)$ merely converges to $\lambda$.
+
+### What happens at other interval ratios?
+
+Under the same sequence assumptions, suppose $H/q\to u$ for a fixed real $u>1$. For $n<u<n+1$, the [general theorem](prime_exponent/RATIOS.md) gives
+
+```math
+\frac{-\log D_N(H)}G\longrightarrow
+\frac{n(n+1)^2}{8u^2(2u-n-1)}.
+```
+
+At an integer $u=m\ge2$, put $c=\min(\max((H-mq)/(p-q),0),m)$. Then
+
+```math
+\frac{-\log D_N(H)}G=\frac{(m(m-1)/2+c)^2}{2m^3(m-1)}+o(1).
+```
+
+The rate converges exactly when $c$ converges. For example, $3q$ and $3p$ both have limiting ratio 3, but their rates are $1/12$ and $1/3$ respectively.
 
 ## Reproduce the checks
 
