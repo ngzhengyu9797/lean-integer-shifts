@@ -1,0 +1,47 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Eight new modules rebuilt against compiled dependencies with warnings treated as errors
+Checking EndpointSwap.lean
+Checking EndpointVisits.lean
+Checking EndpointPairs.lean
+Checking EndpointEvent.lean
+Checking EndpointBounds.lean
+Checking EndpointLog.lean
+Checking EndpointScale.lean
+Checking EndpointRate.lean
+'Delay.Observation.Endpoint.swap_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.count_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.lower_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.upper_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.Room.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.two_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.remove_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.event_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.event_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.lag_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.no_pair_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.cost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.squeeze_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.width_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.high_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.height_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.small_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.endpoint_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.Endpoint.endpoint_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 333 saved reports from the limits, lengths, offset, ratio, long and boundary verification logs for the 115 unchanged modules
+Passed all 368 axiom checks.

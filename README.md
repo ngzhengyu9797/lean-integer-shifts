@@ -23,6 +23,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Rates for all finite limiting ratios above one](prime_exponent/RATIOS.md) | [`Ratio.all_ratios`](prime_exponent/RatioLaw.lean) · [`Ratio.convergence_iff`](prime_exponent/RatioRates.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/ratio-verification.log) |
 | [Long intervals and uniform bounds](prime_exponent/LONG.md) | [`Delay.Observation.long_interval_rate`](prime_exponent/LongUniform.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/long-verification.log) |
 | [Boundary and one-integer jump](prime_exponent/BOUNDARY.md) | [`Delay.Observation.Boundary.one_letter_jump`](prime_exponent/BoundaryJump.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/boundary-verification.log) |
+| [Logarithmic rate at p + 1](prime_exponent/ENDPOINT.md) | [`Delay.Observation.Endpoint.endpoint_explicit`](prime_exponent/EndpointRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/endpoint-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -173,6 +174,14 @@ At length $p+1$, the endpoints agree modulo $p$ and differ modulo $q$. Both dela
 ```math
 D_N(p+1)>\exp\!\left(\frac{N}{6\cdot10^{10}}\right)D_N(p)>0.
 ```
+
+At the longer length, the [exact logarithmic rate](prime_exponent/ENDPOINT.md) is
+
+```math
+\lim\frac{-\log D_N(p+1)}{N^2(p-q)/q^2}=1.
+```
+
+Only the endpoints collide modulo $p$. Once they are selected, the proof bounds the probability of avoiding the remaining $p-q-1$ interior pairs that collide modulo $q$.
 
 ## Reproduce the checks
 

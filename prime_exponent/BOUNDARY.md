@@ -112,4 +112,4 @@ The [verification log](boundary-verification.log) records a rebuild of seven mod
 
 Run `python3 -B scan/boundary_check.py` for 60 exact subset counts, 511 congruences, 2,016 pool bounds and 808 coefficient bounds. These [finite checks](scan/boundary_check.py) test the proof ingredients independently of Lean.
 
-The exact leading term of $-\log D_N(p+1)$ remains open here. The proofs establish conditional implications. Research priority and independent peer review remain unestablished.
+The [endpoint theorem](ENDPOINT.md) determines the leading term $-\log D_N(p+1)\sim N^2(p-q)/q^2$ under the same assumptions. The proofs establish conditional implications. Research priority and independent peer review remain unestablished.

@@ -113,6 +113,14 @@ At length $p+1$, the endpoints agree modulo $p$ and differ modulo $q$. Both dela
 D_N(p+1)>\exp\!\left(\frac{N}{6\cdot10^{10}}\right)D_N(p)>0.
 ```
 
+At the longer length, the [exact logarithmic rate](ENDPOINT.md) is
+
+```math
+\lim\frac{-\log D_N(p+1)}{N^2(p-q)/q^2}=1.
+```
+
+Only the endpoints collide modulo $p$. Once they are selected, the proof bounds the probability of avoiding the remaining $p-q-1$ interior pairs that collide modulo $q$.
+
 ## When is the exponent optimal?
 
 Write $y$ for the relative size of the first prime and $R$ for the number of progression steps to the second prime. Define
@@ -200,11 +208,12 @@ python3 -B scan/offset_check.py
 python3 -B scan/ratio_check.py
 python3 -B scan/long_check.py
 python3 -B scan/boundary_check.py
+python3 -B scan/endpoint_check.py
 python3 scan/check.py
 python3 scan/crosscheck.py
 ```
 
-The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log), [fixed displacements](offset-verification.log), [general ratios](ratio-verification.log), [long intervals](long-verification.log) and [the boundary](boundary-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in fifteen stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 115 project modules were compiled in dependency order with warnings treated as errors. All 333 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
+The [base build](verification.log), [first-prime extension](threshold-verification.log), [decay extension](decay-verification.log), [interval optimization](profile-verification.log), [joint moments](joint-verification.log), [relative mean gap](relative-verification.log), [single competitor](single-verification.log), [full upper bounds](sum-verification.log), [observation time](observation-verification.log), [exact rates](limits-verification.log), [optimal lengths](lengths-verification.log), [fixed displacements](offset-verification.log), [general ratios](ratio-verification.log), [long intervals](long-verification.log), [the boundary](boundary-verification.log) and [the endpoint](endpoint-verification.log) have separate logs. Only the last command needs SymPy. The local verification used the commands in [verify.sh](verify.sh) in sixteen stages with Lean 4.27.0 directly and an installed Mathlib at commit `a3a10db0e9d66acbebf76c5e6a135066525ac900`. The installation used MoteMath precompiled modules and some locally compiled dependencies. The 123 project modules were compiled in dependency order with warnings treated as errors. All 368 axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. A fresh Lake download and a complete Mathlib rebuild were not run here.
 
 To regenerate the positive limsup proof guide, run `pdflatex proof.tex` and `python3 finish.py` from [article/](article/). The scripts use ReportLab and pypdf. These tools are optional for Lean verification.
 
