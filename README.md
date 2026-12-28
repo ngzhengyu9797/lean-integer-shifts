@@ -27,6 +27,7 @@ How often does a list of integers occupy enough residue classes modulo every pri
 | [Positive offsets smaller than the prime gap in the limit](prime_exponent/TRANSITION.md) | [`Delay.Observation.Transition.subgap_explicit`](prime_exponent/TransitionRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/transition-verification.log) |
 | [Square-root transition and pair counts for every H > p](prime_exponent/TRANSITION.md#one-formula-for-all-longer-intervals) | [`RootLaw.pair_count_law`](prime_exponent/RootGlobal.lean) · [`RootLaw.square_root_law`](prime_exponent/RootRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/root-verification.log) |
 | [Multiplicative prefactor at p + 1](prime_exponent/PREFACTOR.md) | [`Prefactor.saddle_prefactor`](prime_exponent/PrefRate.lean) · [`Prefactor.certified`](prime_exponent/PrefRate.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/prefactor-verification.log) |
+| [Second-order correction and relative error at p + 1](prime_exponent/SECOND_ORDER.md) | [`SecondOrder.second_order`](prime_exponent/SecondRate.lean) · [`SecondOrder.relative_iff`](prime_exponent/SecondCriterion.lean) | Lean 4.27.0, pinned Mathlib | [Build and axiom checks](prime_exponent/second-verification.log) |
 
 **[Counting and density formulas](FORMULAS.md)** · [Worked example](FORMULAS.md#worked-example) · [Local factors](FORMULAS.md#local-factors) · [Proof estimates](FORMULAS.md#how-the-limit-is-proved)
 
@@ -194,6 +195,14 @@ D_N(p+1)\sim\left(\frac Nq\right)^2(1-x^2)^J
 ```
 
 The ratio of the two sides tends to one. The [finite bounds](prime_exponent/PREFACTOR.md#finite-certificate) also quantify the error before taking the limit.
+
+The [second-order theorem](prime_exponent/SECOND_ORDER.md) explains how far the leading exponential misses the delay. Write $d=p-q$, $W=d(N/q)^2$ and $G=N^2\min(d,q)^2/q^3$. Then
+
+```math
+\log D_N(p+1)=-W+2G+o(G).
+```
+
+The simpler estimate $(N/q)^2\exp(-W+2G)$ has [vanishing relative error](prime_exponent/SecondCriterion.lean) exactly when $(d/q)G\to0$.
 
 ### How far does the endpoint rate persist?
 

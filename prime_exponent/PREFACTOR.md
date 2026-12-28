@@ -126,26 +126,13 @@ B(1-2u)\ell^2 e^{-e} S_J\le D_N(H)
 
 ## Why the old exponent needs a correction
 
-This short consequence is a written asymptotic calculation. The Lean results above establish the relative formula and finite bounds. Put $W=d(N/q)^2$ and $\delta=d/q$. Eventually $G=\delta W$. Then
+The [second-order theorem](SECOND_ORDER.md) and the [relative-error criterion](SecondCriterion.lean) are verified in Lean. Put $W=d(N/q)^2$ and $\delta=d/q$. Eventually $G=\delta W$. Then
 
 ```math
 \log D_N(p+1)=-W+2G+o(G).
 ```
 
-To see this, the two minimum properties for $\Phi_0$ and $\Phi_J$ give
-
-```math
-J\log(1-x^2)\le \log S_J\le J\log(1-y^2).
-```
-
-The root equation gives $x-y=2Jx^2/(H(1+x))$. Since $x\le2y$ and $y\le N/q\le\delta/2$, the two bounds both equal $-Jy^2+O(Jy^4+J^2y^3/H)=-Jy^2+o(G)$. Also
-
-```math
-Jy^2=W(1-1/d)(1+\delta+1/q)^{-2}
-=W-2G+o(G).
-```
-
-Indeed $1/d=o(\delta)$ follows from $G\le d^2/q$ and $G\to\infty$, while $1/q=o(\delta)$ follows from $d\to\infty$. Finally $G\le N^2/q$ implies $q\le N^2$ eventually, so the log of the prefactor is $O(\log N)=o(G)$. Consequently $D_N(p+1)/\exp(-W)$ diverges even though the two negative logarithms are asymptotic.
+In particular $D_N(p+1)/\exp(-W)\to\infty$. Keeping the multiplier and the first two terms gives $(N/q)^2\exp(-W+2G)$. Its relative error tends to zero exactly when $\delta G\to0$. The full formula above needs no such extra condition.
 
 ## Independent checks and scope
 

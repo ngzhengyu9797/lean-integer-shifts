@@ -1,0 +1,34 @@
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+New modules rebuilt against compiled dependencies with warnings treated as errors
+Checking SecondSaddle.lean
+Checking SecondLength.lean
+Checking SecondBounds.lean
+Checking SecondCore.lean
+Checking SecondRate.lean
+Checking SecondCriterion.lean
+'Delay.Observation.SecondOrder.saddle_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.log_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.square_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.inverse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.root_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.saddle_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.gap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.scale_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.scaled_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.density_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.leading_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.twoTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.small_remainder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.relative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.Observation.SecondOrder.overestimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined audit with 550 saved reports for the 168 unchanged modules
+Passed all 574 axiom checks.
